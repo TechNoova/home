@@ -8,7 +8,7 @@ import { CONTACT_CONFIG } from '@/constants'
 export type DemoId = 'panel' | 'pos' | 'shop' | 'crm' | 'accounting' | 'automation' | 'assistant'
 
 export const BRAND = {
-  name: 'TechNova',
+  name: 'TechNoova',
   tagline: 'Tecnología para llegar más lejos.',
   description:
     'Desarrollo de software empresarial, páginas web, automatización, inteligencia artificial y sistemas ERP, CRM y POS para empresas que quieren crecer.',

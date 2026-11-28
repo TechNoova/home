@@ -1,6 +1,6 @@
-# TechNova — landing
+# TechNoova — landing
 
-Landing de TechNova en **Astro + TypeScript**, estática y con demos interactivas (Preact + signals) que se cargan solo cuando el usuario llega a ellas.
+Landing de TechNoova en **Astro + TypeScript**, estática y con demos interactivas (Preact + signals) que se cargan solo cuando el usuario llega a ellas.
 
 ```bash
 npm install

@@ -1,4 +1,4 @@
-# Reglas del proyecto (TechNova landing)
+# Reglas del proyecto (TechNoova landing)
 
 Léelas antes de tocar código. Se basan en las reglas de código de Mockup Hub, adaptadas a una landing en Astro. El diseño visual está en [DESIGN.md](DESIGN.md).
 
