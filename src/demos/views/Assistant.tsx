@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
+import { DEMO } from '@/constants'
 import { GREETING, SUGGESTIONS, reply } from '../assistant'
 import { state } from '../store'
 
@@ -7,8 +8,6 @@ interface Message {
   from: 'bot' | 'user'
   text: string
 }
-
-const TYPING_MS = 450
 
 export function Assistant() {
   const [messages, setMessages] = useState<Message[]>([{ id: 0, from: 'bot', text: GREETING }])
@@ -33,7 +32,7 @@ export function Assistant() {
     timer.current = window.setTimeout(() => {
       setMessages((current) => [...current, { id: current.length, from: 'bot', text: reply(state.value, clean) }])
       setTyping(false)
-    }, TYPING_MS)
+    }, DEMO.typingMs)
   }
 
   return (

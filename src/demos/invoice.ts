@@ -1,8 +1,9 @@
+import { DEMO } from '@/constants'
 import { BRAND } from '@/data/site'
-import { TAX_RATE, formatDate, formatMoney } from './format'
+import { formatDate, formatMoney } from './format'
 import type { Invoice } from './types'
 
-const STORE_NAME = 'Café Altura (demo)'
+const STORE_NAME = DEMO.storeName
 
 const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
@@ -17,7 +18,7 @@ export function invoiceWhatsapp(invoice: Invoice): string {
     ...lines,
     '',
     `Subtotal: ${formatMoney(invoice.subtotal)}`,
-    `IVA ${TAX_RATE * 100} %: ${formatMoney(invoice.tax)}`,
+    `IVA ${DEMO.taxRate * 100} %: ${formatMoney(invoice.tax)}`,
     `*Total: ${formatMoney(invoice.total)}*`,
     '',
     `Generada con ${BRAND.name}.`,
@@ -52,7 +53,7 @@ footer{margin-top:48px;color:#52627a;font-size:12px}
 <small>Cliente</small><div>${escapeHtml(invoice.customerName)}</div>
 <table><thead><tr><th>Producto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Total</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="t"><div><span>Subtotal</span><span>${formatMoney(invoice.subtotal)}</span></div>
-<div><span>IVA ${TAX_RATE * 100} %</span><span>${formatMoney(invoice.tax)}</span></div>
+<div><span>IVA ${DEMO.taxRate * 100} %</span><span>${formatMoney(invoice.tax)}</span></div>
 <div class="g"><span>Total</span><span>${formatMoney(invoice.total)}</span></div></div>
 <footer>Documento de demostración generado con ${BRAND.name}. Sin validez fiscal.</footer>
 <script>window.addEventListener('load',()=>setTimeout(()=>print(),150))</script>

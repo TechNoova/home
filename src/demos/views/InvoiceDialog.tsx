@@ -1,5 +1,6 @@
+import { DEMO } from '@/constants'
 import { useEffect, useRef } from 'preact/hooks'
-import { TAX_RATE, formatDate, formatMoney } from '../format'
+import { formatDate, formatMoney } from '../format'
 import { STORE_NAME, invoiceWhatsapp, printInvoice } from '../invoice'
 import type { Invoice } from '../types'
 
@@ -67,7 +68,7 @@ export function InvoiceDialog({ invoice, onClose }: Props) {
             <div class="d-totals" style={{ marginTop: '1rem', marginLeft: 'auto', maxWidth: '16rem' }}>
               <span class="d-sub">Subtotal</span>
               <span class="d-num">{formatMoney(invoice.subtotal)}</span>
-              <span class="d-sub">IVA {TAX_RATE * 100} %</span>
+              <span class="d-sub">IVA {DEMO.taxRate * 100} %</span>
               <span class="d-num">{formatMoney(invoice.tax)}</span>
               <span class="grand">Total</span>
               <span class="grand d-num">{formatMoney(invoice.total)}</span>

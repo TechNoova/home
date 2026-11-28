@@ -1,9 +1,7 @@
-import { TAX_RATE } from './format'
+import { DEMO } from '@/constants'
 import type { Customer, DemoState, Invoice, InvoiceLine, LedgerEntry, Product } from './types'
 
 /** Demo business: a specialty coffee shop that sells in store and online. */
-
-export const STATE_VERSION = 1
 
 const PRODUCTS: Product[] = [
   { id: 'p1', sku: 'CAF-500', name: 'Café en grano 500 g', category: 'Café', stock: 42, min: 10, price: 38000, cost: 21000 },
@@ -40,11 +38,11 @@ const SALES: [number, number, string, [string, number][], 'pos' | 'web'][] = [
 ]
 
 const EXPENSES: [number, string, string, number][] = [
-  [6, 'Arriendo del local', 'Local', 1800000],
-  [5, 'Compra a tostador', 'Proveedores', 950000],
-  [3, 'Servicios públicos', 'Servicios', 320000],
-  [2, 'Publicidad en redes', 'Marketing', 250000],
-  [1, 'Nómina semanal', 'Personal', 1400000],
+  [6, 'Arriendo del local (semana)', 'Local', 420000],
+  [5, 'Compra a tostador', 'Proveedores', 310000],
+  [3, 'Servicios públicos', 'Servicios', 95000],
+  [2, 'Publicidad en redes', 'Marketing', 60000],
+  [1, 'Nómina semanal', 'Personal', 280000],
 ]
 
 function at(daysAgo: number, hour: number, now: Date): string {
@@ -56,7 +54,7 @@ function at(daysAgo: number, hour: number, now: Date): string {
 
 export function invoiceTotals(lines: InvoiceLine[]): Pick<Invoice, 'subtotal' | 'tax' | 'total'> {
   const subtotal = lines.reduce((sum, line) => sum + line.qty * line.price, 0)
-  const tax = Math.round(subtotal * TAX_RATE)
+  const tax = Math.round(subtotal * DEMO.taxRate)
   return { subtotal, tax, total: subtotal + tax }
 }
 
@@ -112,7 +110,7 @@ export function createSeed(now = new Date()): DemoState {
   ].sort((a, b) => b.date.localeCompare(a.date))
 
   return {
-    version: STATE_VERSION,
+    version: DEMO.stateVersion,
     seq: 100,
     products,
     customers,

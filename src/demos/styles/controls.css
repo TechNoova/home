@@ -1,0 +1,174 @@
+/* Controls: forms, buttons, steppers, segments, notices. Tokens come from src/styles/global.css. */
+
+/* Forms */
+.d-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--s-1);
+  align-items: end;
+  padding: var(--s-2);
+  margin-bottom: var(--s-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+}
+.d-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.d-field.wide {
+  grid-column: span 2;
+}
+.d-field span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.d-input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: var(--text-small);
+  transition: border-color var(--t);
+}
+.d-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.d-error {
+  grid-column: 1 / -1;
+  color: var(--bad);
+  font-size: 0.8125rem;
+}
+.d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-bottom: var(--s-2);
+}
+.d-toolbar .d-input {
+  flex: 1 1 10rem;
+  width: auto;
+}
+
+/* Buttons */
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--t),
+    border-color var(--t),
+    color var(--t);
+}
+.d-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.d-btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.d-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.d-btn.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.d-btn.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  min-height: 2rem;
+  padding: 0 0.5rem;
+}
+.d-btn.quiet:hover {
+  color: var(--accent);
+}
+.d-btn.small {
+  min-height: 2rem;
+  padding: 0 0.625rem;
+  font-size: 0.8125rem;
+}
+.d-step {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+.d-step button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.d-step button:hover {
+  color: var(--accent);
+}
+.d-step output {
+  min-width: 2rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.d-segment {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+}
+.d-segment button {
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.d-segment button[aria-pressed='true'] {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.d-empty {
+  padding: var(--s-4) var(--s-2);
+  text-align: center;
+  color: var(--muted);
+}
+.d-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+  padding: 0.75rem var(--s-2);
+  margin-bottom: var(--s-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+@media (max-width: 760px) {
+  .d-field.wide {
+    grid-column: 1 / -1;
+  }
+}

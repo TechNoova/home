@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import { formatDate, formatMoney } from '../format'
 import { addEntry, removeEntry, state } from '../store'
+import { inputValue } from '../ui/input'
 import type { EntryType } from '../types'
 
 type Filter = 'all' | EntryType
@@ -11,7 +12,6 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'expense', label: 'Gastos' },
 ]
 
-const value = (event: Event): string => (event.currentTarget as HTMLInputElement).value
 const EMPTY = { concept: '', category: '', amount: '', type: 'expense' as EntryType }
 
 export function Accounting() {
@@ -84,11 +84,11 @@ export function Accounting() {
         </div>
         <label class="d-field wide">
           <span>Concepto</span>
-          <input class="d-input" placeholder="Ej.: Mantenimiento cafetera" value={form.concept} onInput={(e) => setForm({ ...form, concept: value(e) })} />
+          <input class="d-input" placeholder="Ej.: Mantenimiento cafetera" value={form.concept} onInput={(e) => setForm({ ...form, concept: inputValue(e) })} />
         </label>
         <label class="d-field">
           <span>Categoría</span>
-          <input class="d-input" list="d-ledger-categories" placeholder="General" value={form.category} onInput={(e) => setForm({ ...form, category: value(e) })} />
+          <input class="d-input" list="d-ledger-categories" placeholder="General" value={form.category} onInput={(e) => setForm({ ...form, category: inputValue(e) })} />
           <datalist id="d-ledger-categories">
             {categories.map(([name]) => (
               <option key={name} value={name} />
@@ -97,7 +97,7 @@ export function Accounting() {
         </label>
         <label class="d-field">
           <span>Importe</span>
-          <input class="d-input" type="number" min="1" inputMode="numeric" value={form.amount} onInput={(e) => setForm({ ...form, amount: value(e) })} />
+          <input class="d-input" type="number" min="1" inputMode="numeric" value={form.amount} onInput={(e) => setForm({ ...form, amount: inputValue(e) })} />
         </label>
         <button type="submit" class="d-btn primary">
           Registrar

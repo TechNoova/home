@@ -144,6 +144,25 @@ p {
   }
 }
 
+/* Motion pre-hide: only while html.motion is set (see Base.astro and scripts/motion). */
+.motion [data-split],
+.motion [data-reveal],
+.motion [data-reveal-group] > *,
+.motion [data-hero-intro] {
+  visibility: hidden;
+}
+[data-split] {
+  font-kerning: none;
+}
+/* SplitText line masks clip overflow: give descenders (g, j, p) room without moving the layout. */
+[data-split] > * {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+[data-lift] {
+  transform-origin: 50% 0;
+}
+
 /* Layout helpers */
 .wrap {
   width: 100%;
@@ -153,6 +172,11 @@ p {
 }
 .section {
   padding-block: var(--section-y);
+}
+/* Sections with a living dot field behind their content. */
+.alive {
+  position: relative;
+  isolation: isolate;
 }
 .sr-only {
   position: absolute;

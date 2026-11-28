@@ -1,0 +1,136 @@
+/* Assistant chat and invoice dialog. Tokens come from src/styles/global.css. */
+
+/* Assistant */
+.d-chat {
+  display: flex;
+  flex-direction: column;
+  height: 32rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.d-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-2);
+  background: var(--bg-soft);
+}
+.d-msg {
+  max-width: 85%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+  white-space: pre-line;
+}
+.d-msg.bot {
+  align-self: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 0.25rem;
+}
+.d-msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 0.25rem;
+}
+.d-typing {
+  display: inline-flex;
+  gap: 4px;
+}
+.d-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: d-blink 1s infinite;
+}
+.d-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.d-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes d-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.d-chips {
+  display: flex;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-2);
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.d-chip {
+  flex: none;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  transition:
+    color var(--t),
+    border-color var(--t);
+}
+.d-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.d-composer {
+  display: flex;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-2) var(--s-2);
+}
+
+/* Invoice modal */
+.d-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(10 26 51 / 0.3);
+}
+.d-dialog::backdrop {
+  background: rgb(10 26 51 / 0.45);
+}
+.d-invoice {
+  padding: var(--s-4);
+  font-size: var(--text-small);
+}
+.d-invoice header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+.d-invoice h4 {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+.d-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-4);
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+@media (max-width: 760px) {
+  .d-chat {
+    height: 28rem;
+  }
+}

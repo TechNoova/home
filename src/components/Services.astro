@@ -1,15 +1,17 @@
 ---
 import SectionHead from './SectionHead.astro'
+import Field from './Field.astro'
 import { SERVICES, SERVICES_INTRO } from '@/data/site'
 ---
 
-<section id="servicios" class="section" aria-labelledby="services-title">
+<section id="servicios" class="section alive" aria-labelledby="services-title">
+  <Field variant="corner-right" />
   <div class="wrap">
     <SectionHead id="services-title" {...SERVICES_INTRO} />
     <ol class="list">
       {
         SERVICES.map((service, index) => (
-          <li class="row">
+          <li class="row" data-reveal>
             <span class="t-label muted num">{String(index + 1).padStart(2, '0')}</span>
             <h3 class="t-item">{service.title}</h3>
             <div class="body">
@@ -20,7 +22,7 @@ import { SERVICES, SERVICES_INTRO } from '@/data/site'
                 ))}
               </ul>
             </div>
-            <a href={`#demo-${service.demo}`} class="t-small demo-link">
+            <a href={`#demo-${service.demo}`} class="t-small demo-link" data-magnet>
               Ver demo <span class="arrow" aria-hidden="true">→</span>
               <span class="sr-only">de {service.title}</span>
             </a>

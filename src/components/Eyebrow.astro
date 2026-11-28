@@ -6,7 +6,7 @@ interface Props {
 const { text, tone = 'default' } = Astro.props
 ---
 
-<p class:list={['t-label', 'eyebrow', tone]}>{text}</p>
+<p class:list={['t-label', 'eyebrow', tone]} data-scramble>{text}</p>
 
 <style>
   .eyebrow {

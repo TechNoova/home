@@ -1,7 +1,12 @@
 import type { ComponentType } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
+import { DEMO } from '@/constants'
 import type { DemoId } from '@/data/site'
-import './demos.css'
+import './styles/shell.css'
+import './styles/data.css'
+import './styles/controls.css'
+import './styles/modules.css'
+import './styles/chat.css'
 import { hydrate, openOrders, resetDemo } from './store'
 import { Accounting } from './views/Accounting'
 import { Assistant } from './views/Assistant'
@@ -28,13 +33,42 @@ const TABS: readonly Tab[] = [
   { id: 'assistant', label: 'Asistente IA', path: 'asistente', View: Assistant },
 ]
 
-const HASH_PREFIX = '#demo-'
-
 function tabFromHash(): DemoId | null {
   const hash = window.location.hash
-  if (!hash.startsWith(HASH_PREFIX)) return null
-  const id = hash.slice(HASH_PREFIX.length)
+  if (!hash.startsWith(DEMO.hashPrefix)) return null
+  const id = hash.slice(DEMO.hashPrefix.length)
   return TABS.some((tab) => tab.id === id) ? (id as DemoId) : null
+}
+
+/** Two-step reset inside the page: no native browser dialogs. */
+function ResetButton() {
+  const [asking, setAsking] = useState(false)
+
+  if (!asking) {
+    return (
+      <button type="button" class="d-btn quiet" onClick={() => setAsking(true)}>
+        Restablecer datos
+      </button>
+    )
+  }
+  return (
+    <span class="d-confirm" role="group" aria-label="Confirmar restablecer">
+      <span class="d-sub">¿Volver a los datos iniciales?</span>
+      <button
+        type="button"
+        class="d-btn small primary"
+        onClick={() => {
+          resetDemo()
+          setAsking(false)
+        }}
+      >
+        Sí
+      </button>
+      <button type="button" class="d-btn small" autoFocus onClick={() => setAsking(false)}>
+        No
+      </button>
+    </span>
+  )
 }
 
 export default function DemoApp() {
@@ -76,15 +110,7 @@ export default function DemoApp() {
         <div class="d-url" aria-hidden="true">
           app.technova.co/<b>{current.path}</b>
         </div>
-        <button
-          type="button"
-          class="d-btn quiet"
-          onClick={() => {
-            if (window.confirm('¿Restablecer los datos de la demo?')) resetDemo()
-          }}
-        >
-          Restablecer datos
-        </button>
+        <ResetButton />
       </div>
       <div class="d-shell">
         <div class="d-tabs" role="tablist" aria-label="Módulos de la demo" aria-orientation="vertical" onKeyDown={onKeyDown}>

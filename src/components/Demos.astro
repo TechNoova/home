@@ -1,13 +1,17 @@
 ---
 import SectionHead from './SectionHead.astro'
+import Field from './Field.astro'
 import DemoApp from '@/demos/DemoApp'
 import { DEMOS_INTRO } from '@/data/site'
 ---
 
-<section id="demos" class="section" aria-labelledby="demos-title">
+<section id="demos" class="section alive" aria-labelledby="demos-title">
+  <Field variant="frame" intensity={0.8} />
   <div class="wrap">
     <SectionHead id="demos-title" eyebrow={DEMOS_INTRO.eyebrow} title={DEMOS_INTRO.title} lead={DEMOS_INTRO.lead} />
-    <DemoApp client:visible={{ rootMargin: '400px' }} />
+    <div data-lift>
+      <DemoApp client:visible={{ rootMargin: '400px' }} />
+    </div>
     <p class="t-label muted note">{DEMOS_INTRO.note}</p>
   </div>
 </section>

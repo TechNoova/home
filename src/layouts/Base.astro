@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css'
 import { BRAND } from '@/data/site'
+import { MOTION } from '@/constants'
 
 interface Props {
   title?: string
@@ -25,10 +26,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <script is:inline define:vars={{ readyClass: MOTION.readyClass, failSafeMs: MOTION.failSafeMs }}>
+      // Pre-hide what GSAP will reveal, so the first paint does not flash.
+      // If motion never starts (script blocked, error), show everything anyway.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement
+        root.classList.add(readyClass)
+        setTimeout(() => root.classList.remove(readyClass), failSafeMs)
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Saltar al contenido</a>
     <slot />
+    <script>
+      import { mountAllFields } from '@/scripts/field'
+      import '@/scripts/motion'
+      mountAllFields()
+    </script>
   </body>
 </html>
 

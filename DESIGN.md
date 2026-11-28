@@ -38,8 +38,11 @@ Inter (variable) para todo, JetBrains Mono solo para etiquetas.
 
 ## Movimiento
 
-- Solo se mueve el campo de puntos del hero. Se pausa fuera de pantalla y con la pestaña oculta; con `prefers-reduced-motion` queda quieto.
-- Transiciones de 200 ms, solo de color, opacidad y los 4 px de la flecha.
+- **La página está viva.** El campo de puntos aparece en el hero, los servicios, las demos, el proceso y el contacto. Respira con una ola lenta, late con ondas que salen solas cada pocos segundos, se agrupa alrededor del ratón y lanza una onda al hacer clic o tocar. Cada canvas se pausa fuera de pantalla.
+- **Scroll con GSAP.** Los títulos suben palabra por palabra, las etiquetas se «descifran», los bloques suben con fundido, las líneas del proceso se dibujan, la ventana de demos se asienta ligada al scroll y una barra bajo el menú marca el progreso.
+- **Ratón.** Los botones principales son magnéticos.
+- Con `prefers-reduced-motion` nada se mueve y todo se ve desde el principio.
+- Reglas técnicas en [AGENTS.md](AGENTS.md#movimiento-gsap).
 
 ## Demos
 
@@ -50,4 +53,4 @@ Inter (variable) para todo, JetBrains Mono solo para etiquetas.
 
 ## Prohibido
 
-Degradados en texto o botones · glow y neón · iconos decorativos · emojis · carruseles · más de un acento · contadores inventados («+500 clientes») · animaciones que no sean el campo de puntos.
+Degradados en texto o botones · glow y neón · iconos decorativos · emojis · carruseles · más de un acento · contadores inventados («+500 clientes») · animaciones fuera de lo descrito en «Movimiento».

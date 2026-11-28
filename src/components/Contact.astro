@@ -1,22 +1,24 @@
 ---
 import Eyebrow from './Eyebrow.astro'
+import Field from './Field.astro'
 import { CONTACT, SERVICES, WHATSAPP_DEFAULT } from '@/data/site'
 const { form } = CONTACT
 ---
 
-<section id="contacto" class="contact" aria-labelledby="contact-title">
+<section id="contacto" class="contact alive" aria-labelledby="contact-title">
+  <Field variant="inverse" intensity={0.7} />
   <div class="wrap grid">
     <div>
       <Eyebrow text={CONTACT.eyebrow} tone="inverse" />
-      <h2 id="contact-title" class="t-display title">{CONTACT.title}</h2>
-      <p class="t-lead lead">{CONTACT.lead}</p>
+      <h2 id="contact-title" class="t-display title" data-split>{CONTACT.title}</h2>
+      <p class="t-lead lead" data-reveal>{CONTACT.lead}</p>
       <p class="t-small note">
         {CONTACT.response}
         <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener">Escribir directamente</a>
       </p>
     </div>
 
-    <form class="form" data-contact-form>
+    <form class="form" data-contact-form data-reveal>
       <label>
         <span class="t-label">{form.name}</span>
         <input name="name" required autocomplete="name" maxlength="80" />
@@ -36,7 +38,7 @@ const { form } = CONTACT
         <span class="t-label">{form.message}</span>
         <textarea name="message" rows="4" maxlength="800" placeholder={form.messagePlaceholder}></textarea>
       </label>
-      <button type="submit" class="btn submit full">
+      <button type="submit" class="btn submit full" data-magnet>
         {form.submit} <span class="arrow" aria-hidden="true">→</span>
       </button>
     </form>

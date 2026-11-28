@@ -1,9 +1,11 @@
 import { useState } from 'preact/hooks'
 import { formatMoney } from '../format'
 import { STORE_NAME } from '../invoice'
-import { invoiceTotals } from '../seed'
 import { categories, sell, state } from '../store'
-import type { CartLine, Invoice } from '../types'
+import type { Invoice } from '../types'
+import { CartLines } from '../ui/CartLines'
+import { inputValue } from '../ui/input'
+import { useCart } from '../ui/useCart'
 
 const ICONS: Record<string, string> = {
   Café: 'M12 3c4 0 6 4 6 9s-2 9-6 9-6-4-6-9 2-9 6-9Zm0 0c-1.5 3-1.5 6 0 9s1.5 6 0 9',
@@ -12,45 +14,32 @@ const ICONS: Record<string, string> = {
 }
 const DEFAULT_ICON = 'M4 7l8-4 8 4-8 4-8-4Zm0 0v10l8 4 8-4V7'
 
+/** Online storefront: same products and stock as the POS. */
 export function Shop() {
   const { products } = state.value
   const [category, setCategory] = useState('')
-  const [cart, setCart] = useState<CartLine[]>([])
+  const cart = useCart(products)
   const [name, setName] = useState('')
   const [error, setError] = useState('')
   const [order, setOrder] = useState<Invoice | null>(null)
 
-  const byId = new Map(products.map((product) => [product.id, product]))
   const visible = products.filter((product) => !category || product.category === category)
-  const lines = cart.flatMap((line) => {
-    const product = byId.get(line.productId)
-    return product ? [{ productId: product.id, name: product.name, qty: line.qty, price: product.price }] : []
-  })
-  const totals = invoiceTotals(lines)
-  const count = lines.reduce((sum, line) => sum + line.qty, 0)
-  const qtyOf = (productId: string) => cart.find((line) => line.productId === productId)?.qty ?? 0
 
   const setQty = (productId: string, qty: number) => {
-    const product = byId.get(productId)
-    if (!product) return
-    const clamped = Math.min(qty, product.stock)
-    setCart((current) => {
-      const rest = current.filter((line) => line.productId !== productId)
-      return clamped > 0 ? [...rest, { productId, qty: clamped }] : rest
-    })
+    cart.setQty(productId, qty)
     setOrder(null)
     setError('')
   }
 
   const checkout = (event: Event) => {
     event.preventDefault()
-    const result = sell(name, cart, 'web')
+    const result = sell(name, cart.cart, 'web')
     if (!result.ok) {
       setError(result.error)
       return
     }
     setOrder(result.value)
-    setCart([])
+    cart.clear()
     setName('')
   }
 
@@ -82,7 +71,7 @@ export function Shop() {
       <div class="d-pos">
         <div class="d-shop">
           {visible.map((product) => {
-            const available = product.stock - qtyOf(product.id)
+            const available = product.stock - cart.qtyOf(product.id)
             return (
               <article key={product.id} class="d-card">
                 <div class="d-thumb" aria-hidden="true">
@@ -97,9 +86,9 @@ export function Shop() {
                   type="button"
                   class="d-btn small"
                   disabled={available <= 0}
-                  onClick={() => setQty(product.id, qtyOf(product.id) + 1)}
+                  onClick={() => setQty(product.id, cart.qtyOf(product.id) + 1)}
                 >
-                  {qtyOf(product.id) ? `En el carrito (${qtyOf(product.id)})` : 'Añadir al carrito'}
+                  {cart.qtyOf(product.id) ? `En el carrito (${cart.qtyOf(product.id)})` : 'Añadir al carrito'}
                 </button>
               </article>
             )
@@ -107,33 +96,11 @@ export function Shop() {
         </div>
 
         <form class="d-ticket" onSubmit={checkout} aria-label="Carrito">
-          <span class="d-label">Carrito · {count} {count === 1 ? 'artículo' : 'artículos'}</span>
-          {lines.length === 0 ? (
-            <p class="d-sub">Tu carrito está vacío.</p>
-          ) : (
-            <ul class="d-list">
-              {lines.map((line) => (
-                <li key={line.productId}>
-                  <span>
-                    {line.name}
-                    <span class="d-sub">{formatMoney(line.price * line.qty)}</span>
-                  </span>
-                  <span class="d-step">
-                    <button type="button" aria-label={`Quitar uno de ${line.name}`} onClick={() => setQty(line.productId, line.qty - 1)}>
-                      −
-                    </button>
-                    <output>{line.qty}</output>
-                    <button type="button" aria-label={`Añadir uno de ${line.name}`} onClick={() => setQty(line.productId, line.qty + 1)}>
-                      +
-                    </button>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+          <span class="d-label">Carrito · {cart.count} {cart.count === 1 ? 'artículo' : 'artículos'}</span>
+          <CartLines lines={cart.lines} empty="Tu carrito está vacío." onQty={setQty} />
           <div class="d-totals">
             <span class="grand">Total</span>
-            <span class="grand d-num">{formatMoney(totals.total)}</span>
+            <span class="grand d-num">{formatMoney(cart.totals.total)}</span>
             <span class="d-sub">IVA incluido</span>
           </div>
           <label class="d-field">
@@ -143,7 +110,7 @@ export function Shop() {
               autoComplete="off"
               placeholder="Para el pedido"
               value={name}
-              onInput={(event) => setName((event.currentTarget as HTMLInputElement).value)}
+              onInput={(event) => setName(inputValue(event))}
             />
           </label>
           {error && (
@@ -151,7 +118,7 @@ export function Shop() {
               {error}
             </p>
           )}
-          <button type="submit" class="d-btn primary" disabled={lines.length === 0}>
+          <button type="submit" class="d-btn primary" disabled={cart.lines.length === 0}>
             Confirmar pedido
           </button>
         </form>

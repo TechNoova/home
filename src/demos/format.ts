@@ -1,20 +1,19 @@
-export const TAX_RATE = 0.19
-export const LOCALE = 'es-CO'
+import { DEMO } from '@/constants'
 
-const money = new Intl.NumberFormat(LOCALE, {
+const money = new Intl.NumberFormat(DEMO.locale, {
   style: 'currency',
-  currency: 'COP',
+  currency: DEMO.currency,
   maximumFractionDigits: 0,
 })
 
-const compact = new Intl.NumberFormat(LOCALE, {
+const compact = new Intl.NumberFormat(DEMO.locale, {
   notation: 'compact',
   maximumFractionDigits: 1,
 })
 
-const shortDate = new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: 'short' })
-const time = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' })
-const weekday = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' })
+const shortDate = new Intl.DateTimeFormat(DEMO.locale, { day: '2-digit', month: 'short' })
+const time = new Intl.DateTimeFormat(DEMO.locale, { hour: '2-digit', minute: '2-digit' })
+const weekday = new Intl.DateTimeFormat(DEMO.locale, { weekday: 'short' })
 
 export const formatMoney = (value: number): string => money.format(value)
 export const formatCompact = (value: number): string => `$${compact.format(value)}`

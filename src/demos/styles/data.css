@@ -1,0 +1,118 @@
+/* Data display: charts, lists, tables, badges. Tokens come from src/styles/global.css. */
+
+/* Charts */
+.d-chart {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.d-chart text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--muted);
+}
+.d-bar {
+  fill: var(--accent);
+  opacity: 0.35;
+}
+.d-bar.is-now {
+  opacity: 1;
+}
+.d-meter {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.d-meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.d-meter.expense span {
+  background: var(--ink);
+  opacity: 0.55;
+}
+
+/* Lists and tables */
+.d-list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.d-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.d-list .d-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.d-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+.d-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.d-table th {
+  padding: 0.625rem 0.5rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.d-table td {
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.d-num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+.d-money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Badges */
+.d-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+.d-badge.ok {
+  background: #e7f5ef;
+  color: var(--ok);
+}
+.d-badge.warn {
+  background: #fdf3e6;
+  color: var(--warn);
+}
+.d-badge.bad {
+  background: #fcebeb;
+  color: var(--bad);
+}
+.d-badge.info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}

@@ -1,23 +1,24 @@
 ---
 import Eyebrow from './Eyebrow.astro'
+import Field from './Field.astro'
 import { HERO } from '@/data/site'
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <canvas class="field" aria-hidden="true" data-field></canvas>
-  <div class="wrap inner">
+  <Field variant="hero" />
+  <div class="wrap inner" data-parallax>
     <Eyebrow text={HERO.eyebrow} />
-    <h1 id="hero-title" class="t-display title">{HERO.title}</h1>
-    <p class="t-lead muted lead">{HERO.lead}</p>
-    <div class="actions">
-      <a href={HERO.primary.href} class="btn btn-primary">
+    <h1 id="hero-title" class="t-display title" data-split="hero">{HERO.title}</h1>
+    <p class="t-lead muted lead" data-hero-intro>{HERO.lead}</p>
+    <div class="actions" data-hero-intro>
+      <a href={HERO.primary.href} class="btn btn-primary" data-magnet>
         {HERO.primary.label} <span class="arrow" aria-hidden="true">→</span>
       </a>
-      <a href={HERO.secondary.href} class="btn btn-ghost">{HERO.secondary.label}</a>
+      <a href={HERO.secondary.href} class="btn btn-ghost" data-magnet>{HERO.secondary.label}</a>
     </div>
   </div>
   <div class="wrap">
-    <dl class="facts">
+    <dl class="facts" data-hero-intro>
       {
         HERO.facts.map((fact) => (
           <div>
@@ -30,27 +31,12 @@ import { HERO } from '@/data/site'
   </div>
 </section>
 
-<script>
-  import { mountField } from '@/scripts/field'
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-field]')
-  if (canvas) mountField(canvas)
-</script>
-
 <style>
   .hero {
     position: relative;
     padding-top: clamp(4rem, 12vh, 8rem);
     padding-bottom: var(--s-6);
     isolation: isolate;
-  }
-  .field {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    color: var(--accent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
   .title {
     max-width: 11ch;

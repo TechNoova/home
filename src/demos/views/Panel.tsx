@@ -1,10 +1,12 @@
 import { dayKey, formatCompact, formatMoney, formatTime, formatWeekday, isSameDay } from '../format'
 import { lowStock, openOrders, state } from '../store'
 
-const DAYS = 7
-const CHART_W = 420
-const CHART_H = 160
-const LABEL_H = 18
+import { DEMO } from '@/constants'
+
+const DAYS = DEMO.chartDays
+const CHART_W = DEMO.chartWidth
+const CHART_H = DEMO.chartHeight
+const LABEL_H = DEMO.chartLabelHeight
 
 function lastDays(): Date[] {
   const today = new Date()

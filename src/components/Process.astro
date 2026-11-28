@@ -1,15 +1,18 @@
 ---
 import SectionHead from './SectionHead.astro'
+import Field from './Field.astro'
 import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
 ---
 
-<section id="proceso" class="section soft" aria-labelledby="process-title">
+<section id="proceso" class="section soft alive" aria-labelledby="process-title">
+  <Field variant="corner-left" />
   <div class="wrap">
     <SectionHead id="process-title" {...PROCESS_INTRO} />
-    <ol class="steps">
+    <ol class="steps" data-reveal-group>
       {
         PROCESS.map((step, index) => (
           <li>
+            <span class="rule" data-line aria-hidden="true" />
             <span class="t-label step-num">Paso {String(index + 1).padStart(2, '0')}</span>
             <h3 class="t-item">{step.title}</h3>
             <p class="t-small muted">{step.text}</p>
@@ -17,7 +20,7 @@ import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
         ))
       }
     </ol>
-    <ul class="guarantees">
+    <ul class="guarantees" data-reveal-group>
       {
         GUARANTEES.map((item) => (
           <li>
@@ -42,8 +45,16 @@ import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
     gap: var(--s-4);
   }
   .steps li {
+    position: relative;
     padding-top: var(--s-3);
-    border-top: 1px solid var(--line-strong);
+  }
+  .rule {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line-strong);
   }
   .step-num {
     color: var(--accent);

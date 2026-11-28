@@ -1,3 +1,5 @@
+import { CONTACT_CONFIG } from '@/constants'
+
 /**
  * All visible copy and data for the landing page.
  * Components only render what is here; no text is written inside a component.
@@ -12,10 +14,9 @@ export const BRAND = {
     'Desarrollo de software empresarial, páginas web, automatización, inteligencia artificial y sistemas ERP, CRM y POS para empresas que quieren crecer.',
 } as const
 
-const WHATSAPP_NUMBER = '573137022646'
 
 export function whatsappUrl(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+  return `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 
 export const WHATSAPP_DEFAULT = whatsappUrl(

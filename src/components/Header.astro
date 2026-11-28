@@ -18,7 +18,7 @@ import { NAV, HERO } from '@/data/site'
           ))
         }
       </ul>
-      <a href={HERO.secondary.href} class="btn btn-primary cta">{HERO.secondary.label}</a>
+      <a href={HERO.secondary.href} class="btn btn-primary cta" data-magnet>{HERO.secondary.label}</a>
     </nav>
     <button
       class="toggle"
@@ -31,6 +31,7 @@ import { NAV, HERO } from '@/data/site'
       <span></span><span></span>
     </button>
   </div>
+  <span class="progress" data-progress aria-hidden="true"></span>
 </header>
 
 <script>
@@ -74,6 +75,16 @@ import { NAV, HERO } from '@/data/site'
   .header[data-scrolled],
   .header[data-open] {
     border-bottom-color: var(--line);
+  }
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
   }
   .bar {
     height: var(--header-h);

@@ -1,19 +1,23 @@
 /**
- * Hero dot field: the single moving element of the page.
- * A grid of dots breathes slowly and gathers around the pointer.
- * Pauses off-screen or in a hidden tab, and stays still with reduced motion.
+ * Dot field: the living background of the page.
+ *
+ * Three layers of motion, all on the same grid of dots:
+ *  - breathing: a slow wave that never stops;
+ *  - pulses: ripples that start on their own every few seconds, like a heartbeat;
+ *  - the pointer: dots gather around the mouse, and a click or tap sends a ripple.
+ *
+ * Every canvas pauses when it leaves the screen or the tab is hidden,
+ * and stays still with prefers-reduced-motion.
+ * Where the dots show is decided in CSS with mask-image, not here.
  */
 
-const SPACING = 28
-const BASE_RADIUS = 1.1
-const POINTER_RADIUS = 170
-const PULL = 14
-const DPR_CAP = 2
+import { FIELD } from '@/constants'
 
-interface Pointer {
+interface Pulse {
   x: number
   y: number
-  active: boolean
+  born: number
+  strength: number
 }
 
 export function mountField(canvas: HTMLCanvasElement): () => void {
@@ -23,57 +27,92 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   const color = getComputedStyle(canvas).color || '#1d4ed8'
-  const pointer: Pointer = { x: 0, y: 0, active: false }
+  const intensity = Number(canvas.dataset.intensity ?? '1') || 1
+  const host = canvas.parentElement ?? canvas
+
+  const pointer = { x: 0, y: 0, active: false }
+  const pulses: Pulse[] = []
   let width = 0
   let height = 0
   let frame = 0
-  let visible = true
+  let visible = false
+  let clock = 0 // seconds of animation actually played
+  let lastTime = 0
+  let nextPulse = FIELD.firstPulseAt
 
   function resize() {
     const rect = canvas.getBoundingClientRect()
-    const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP)
+    const dpr = Math.min(window.devicePixelRatio || 1, FIELD.dprCap)
     width = rect.width
     height = rect.height
     canvas.width = Math.round(width * dpr)
     canvas.height = Math.round(height * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    if (reducedMotion.matches) draw(0)
+    if (reducedMotion.matches) draw()
   }
 
-  function draw(time: number) {
+  function addPulse(x: number, y: number, strength: number) {
+    pulses.push({ x, y, born: clock, strength })
+    if (pulses.length > FIELD.maxPulses) pulses.shift()
+  }
+
+  function scheduleAutoPulse() {
+    nextPulse = clock + FIELD.pulseEveryMin + Math.random() * (FIELD.pulseEveryMax - FIELD.pulseEveryMin)
+    addPulse(width * (0.15 + Math.random() * 0.7), height * (0.15 + Math.random() * 0.7), FIELD.autoPulseStrength)
+  }
+
+  function draw() {
     ctx.clearRect(0, 0, width, height)
     ctx.fillStyle = color
-    const t = time / 1000
-    const cols = Math.ceil(width / SPACING) + 1
-    const rows = Math.ceil(height / SPACING) + 1
+    const still = reducedMotion.matches
+    const t = clock
+    const cols = Math.ceil(width / FIELD.spacing) + 1
+    const rows = Math.ceil(height / FIELD.spacing) + 1
+
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      if (t - (pulses[i]?.born ?? 0) > FIELD.pulseLife) pulses.splice(i, 1)
+    }
 
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
-        let x = col * SPACING
-        let y = row * SPACING
-        // Fade towards the left so the text stays readable.
-        const fade = Math.min(1, Math.max(0, (x / width - 0.25) * 1.6))
-        if (fade <= 0) continue
+        let x = col * FIELD.spacing
+        let y = row * FIELD.spacing
 
-        const wave = reducedMotion.matches ? 0.5 : 0.5 + 0.5 * Math.sin(col * 0.35 + row * 0.22 - t * 0.9)
-        let radius = BASE_RADIUS + wave * 0.6
-        let alpha = (0.12 + wave * 0.18) * fade
+        const wave = still ? 0.5 : 0.5 + 0.5 * Math.sin(col * 0.35 + row * 0.22 - t * 0.9)
+        let radius = FIELD.baseRadius + wave * 0.6
+        let alpha = FIELD.baseAlpha + wave * 0.16
+
+        for (const pulse of pulses) {
+          const age = t - pulse.born
+          const front = age * FIELD.pulseSpeed
+          const dx = x - pulse.x
+          const dy = y - pulse.y
+          const dist = Math.hypot(dx, dy)
+          const band = 1 - Math.abs(dist - front) / FIELD.pulseWidth
+          if (band <= 0) continue
+          const fade = 1 - age / FIELD.pulseLife
+          const k = band * band * fade * pulse.strength
+          radius += k * 1.8
+          alpha += k * 0.55
+          // The ring pushes dots outward a little, like a wave through water.
+          x += (dx / (dist || 1)) * k * FIELD.pulsePush
+          y += (dy / (dist || 1)) * k * FIELD.pulsePush
+        }
 
         if (pointer.active) {
           const dx = pointer.x - x
           const dy = pointer.y - y
           const dist = Math.hypot(dx, dy)
-          if (dist < POINTER_RADIUS) {
-            const force = 1 - dist / POINTER_RADIUS
-            const eased = force * force
-            x += (dx / (dist || 1)) * PULL * eased
-            y += (dy / (dist || 1)) * PULL * eased
+          if (dist < FIELD.pointerRadius) {
+            const eased = (1 - dist / FIELD.pointerRadius) ** 2
+            x += (dx / (dist || 1)) * FIELD.pointerPull * eased
+            y += (dy / (dist || 1)) * FIELD.pointerPull * eased
             radius += eased * 1.6
-            alpha = Math.min(1, alpha + eased * 0.7)
+            alpha += eased * 0.7
           }
         }
 
-        ctx.globalAlpha = alpha
+        ctx.globalAlpha = Math.min(1, alpha * intensity)
         ctx.beginPath()
         ctx.arc(x, y, radius, 0, Math.PI * 2)
         ctx.fill()
@@ -83,12 +122,18 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
   }
 
   function loop(time: number) {
-    draw(time)
+    // Advance only while playing, so a paused field resumes where it left off.
+    const delta = lastTime ? Math.min((time - lastTime) / 1000, FIELD.maxFrameDelta) : 0
+    lastTime = time
+    clock += delta
+    if (clock >= nextPulse) scheduleAutoPulse()
+    draw()
     frame = requestAnimationFrame(loop)
   }
 
   function start() {
     if (frame || reducedMotion.matches || !visible || document.hidden) return
+    lastTime = 0
     frame = requestAnimationFrame(loop)
   }
 
@@ -97,10 +142,15 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
     frame = 0
   }
 
-  function onPointerMove(event: PointerEvent) {
+  function localPoint(event: PointerEvent) {
     const rect = canvas.getBoundingClientRect()
-    pointer.x = event.clientX - rect.left
-    pointer.y = event.clientY - rect.top
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top }
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    const point = localPoint(event)
+    pointer.x = point.x
+    pointer.y = point.y
     pointer.active = event.pointerType === 'mouse'
   }
 
@@ -108,9 +158,21 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
     pointer.active = false
   }
 
+  function onPointerDown(event: PointerEvent) {
+    if (reducedMotion.matches) return
+    const point = localPoint(event)
+    addPulse(point.x, point.y, 1)
+  }
+
   function onVisibility() {
     if (document.hidden) stop()
     else start()
+  }
+
+  function onMotionChange() {
+    stop()
+    resize()
+    start()
   }
 
   const observer = new IntersectionObserver(([entry]) => {
@@ -119,21 +181,16 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
     else stop()
   })
   const resizeObserver = new ResizeObserver(resize)
-  const host = canvas.parentElement ?? canvas
 
   observer.observe(canvas)
   resizeObserver.observe(canvas)
-  host.addEventListener('pointermove', onPointerMove)
+  host.addEventListener('pointermove', onPointerMove, { passive: true })
   host.addEventListener('pointerleave', onPointerLeave)
+  host.addEventListener('pointerdown', onPointerDown, { passive: true })
   document.addEventListener('visibilitychange', onVisibility)
-  reducedMotion.addEventListener('change', () => {
-    stop()
-    resize()
-    start()
-  })
+  reducedMotion.addEventListener('change', onMotionChange)
 
   resize()
-  start()
 
   return () => {
     stop()
@@ -141,6 +198,13 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
     resizeObserver.disconnect()
     host.removeEventListener('pointermove', onPointerMove)
     host.removeEventListener('pointerleave', onPointerLeave)
+    host.removeEventListener('pointerdown', onPointerDown)
     document.removeEventListener('visibilitychange', onVisibility)
+    reducedMotion.removeEventListener('change', onMotionChange)
   }
+}
+
+/** Mounts every `[data-field]` canvas on the page. */
+export function mountAllFields(): void {
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-field]').forEach(mountField)
 }

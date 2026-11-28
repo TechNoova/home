@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks'
 import { formatDate, formatMoney, initials, normalize } from '../format'
 import { addCustomer, addNote, setStage, state } from '../store'
+import { inputValue } from '../ui/input'
 import type { Customer, Stage } from '../types'
 
 const STAGES: { id: Stage; label: string }[] = [
@@ -10,7 +11,6 @@ const STAGES: { id: Stage; label: string }[] = [
   { id: 'inactive', label: 'Inactivo' },
 ]
 
-const value = (event: Event): string => (event.currentTarget as HTMLInputElement).value
 const EMPTY = { name: '', company: '', phone: '', stage: 'lead' as Stage }
 
 export function Crm() {
@@ -47,11 +47,11 @@ export function Crm() {
       <form class="d-form" onSubmit={submit} aria-label="Nuevo contacto">
         <label class="d-field">
           <span>Nombre</span>
-          <input class="d-input" value={form.name} onInput={(e) => setForm({ ...form, name: value(e) })} />
+          <input class="d-input" value={form.name} onInput={(e) => setForm({ ...form, name: inputValue(e) })} />
         </label>
         <label class="d-field">
           <span>Empresa</span>
-          <input class="d-input" value={form.company} onInput={(e) => setForm({ ...form, company: value(e) })} />
+          <input class="d-input" value={form.company} onInput={(e) => setForm({ ...form, company: inputValue(e) })} />
         </label>
         <label class="d-field">
           <span>Teléfono</span>
@@ -60,12 +60,12 @@ export function Crm() {
             type="tel"
             inputMode="tel"
             value={form.phone}
-            onInput={(e) => setForm({ ...form, phone: value(e) })}
+            onInput={(e) => setForm({ ...form, phone: inputValue(e) })}
           />
         </label>
         <label class="d-field">
           <span>Etapa</span>
-          <select class="d-input" value={form.stage} onChange={(e) => setForm({ ...form, stage: value(e) as Stage })}>
+          <select class="d-input" value={form.stage} onChange={(e) => setForm({ ...form, stage: inputValue(e) as Stage })}>
             {STAGES.map((stage) => (
               <option key={stage.id} value={stage.id}>
                 {stage.label}
@@ -90,7 +90,7 @@ export function Crm() {
           placeholder="Buscar contacto o empresa"
           aria-label="Buscar contacto"
           value={query}
-          onInput={(event) => setQuery(value(event))}
+          onInput={(event) => setQuery(inputValue(event))}
         />
       </div>
 
@@ -151,7 +151,7 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
             class="d-input"
             style={{ width: 'auto' }}
             value={customer.stage}
-            onChange={(event) => setStage(customer.id, value(event) as Stage)}
+            onChange={(event) => setStage(customer.id, inputValue(event) as Stage)}
           >
             {STAGES.map((stage) => (
               <option key={stage.id} value={stage.id}>
@@ -188,7 +188,7 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
           placeholder="Añadir nota de seguimiento"
           aria-label="Nota"
           value={note}
-          onInput={(event) => setNote(value(event))}
+          onInput={(event) => setNote(inputValue(event))}
         />
         <button type="submit" class="d-btn">
           Guardar nota
