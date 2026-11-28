@@ -1,0 +1,13 @@
+---
+/** TechNoova mark: a T inside an open ring, like a power symbol. Drawn in currentColor. */
+interface Props {
+  size?: number
+}
+const { size = 28 } = Astro.props
+---
+
+<svg viewBox="300 260 650 780" width={size * (650 / 780)} height={size} aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M356 312H898" stroke-width="50"></path>
+  <path d="M627 330V772" stroke-width="58"></path>
+  <path d="M484 497A260 260 0 1 0 764 497" stroke-width="62"></path>
+</svg>

@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { MOTION, MOTION_HOOK } from '@/constants'
+import { splitPieces, splitUnit } from './split'
 
 /**
  * Scroll reveals. All of them reverse when you scroll back up past them and play again
@@ -22,11 +23,11 @@ export function reveals(): void {
 function splitTitles(): void {
   for (const title of gsap.utils.toArray<HTMLElement>(`${MOTION_HOOK.split}:not(${MOTION_HOOK.heroSplit})`)) {
     SplitText.create(title, {
-      type: 'words,lines',
+      type: `${splitUnit()},lines`,
       mask: 'lines',
       autoSplit: true,
       onSplit: (split) =>
-        gsap.from(split.words, {
+        gsap.from(splitPieces(split), {
           yPercent: 110,
           duration: MOTION.duration,
           ease: MOTION.ease,

@@ -1,0 +1,153 @@
+/** German copy. Mirrors the Spanish source (es.ts). */
+import type { LandingText } from './es'
+
+export const de: LandingText = {
+  meta: {
+    title: 'TechNoova — Technologie, die Sie weiterbringt.',
+    description:
+      'Unternehmenssoftware, Websites, Automatisierung, künstliche Intelligenz sowie ERP-, CRM- und POS-Systeme für Unternehmen, die wachsen wollen.',
+  },
+  ui: {
+    skip: 'Zum Inhalt springen',
+    home: 'Startseite',
+    primaryNav: 'Hauptmenü',
+    footerNav: 'Fußzeile',
+    menuOpen: 'Menü öffnen',
+    menuClose: 'Menü schließen',
+    language: 'Sprache',
+    includes: 'Enthält',
+    seeDemo: 'Demo ansehen',
+    demoOf: 'von',
+    step: 'Schritt',
+  },
+  nav: { services: 'Leistungen', demos: 'Demos', process: 'Ablauf', contact: 'Kontakt' },
+  hero: {
+    eyebrow: 'Software · Web · Automatisierung · KI',
+    title: 'Technologie, die Sie weiterbringt.',
+    lead: 'Wir entwerfen und bauen die Software, mit der Ihr Unternehmen verkauft, sich organisiert und wächst. Ganz unkompliziert: Sie kümmern sich um Ihr Geschäft, wir sorgen dafür, dass die Technik läuft.',
+    primary: 'Demos testen',
+    secondary: 'Kontakt',
+    facts: [
+      { label: 'Lieferung', value: 'In Etappen, ab Woche 2' },
+      { label: 'Infrastruktur', value: 'In der Cloud, von uns betreut' },
+      { label: 'Support', value: 'Direkt vom Team, das es gebaut hat' },
+    ],
+  },
+  marquee: [
+    'Individualsoftware',
+    'Websites',
+    'Automatisierung',
+    'Künstliche Intelligenz',
+    'ERP',
+    'CRM',
+    'Kassensystem',
+    'Digitalisierung',
+  ],
+  servicesIntro: {
+    eyebrow: '01 — Leistungen',
+    title: 'Innovation, die Unternehmen antreibt.',
+    lead: 'Sechs Bereiche, ein Team. Jeder Baustein greift in den nächsten, damit Ihr Unternehmen wie ein einziges System funktioniert.',
+  },
+  services: {
+    software: {
+      title: 'Unternehmenssoftware',
+      summary:
+        'Maßgeschneiderte Anwendungen für Abläufe, die kein Standardtool gut löst: Betrieb, Logistik, Produktion oder Kundenservice.',
+      includes: ['Web- und Mobile-Apps', 'Integrationen und APIs', 'Dashboards'],
+    },
+    web: {
+      title: 'Webdesign und -entwicklung',
+      summary:
+        'Schnelle, klare Websites, die aus Besuchern Kunden machen. Inklusive Onlineshops mit Zahlungen und Bestellungen, direkt mit Ihrem Lager verbunden.',
+      includes: ['Landingpages', 'Onlineshops', 'Technisches SEO und Performance'],
+    },
+    automation: {
+      title: 'Prozessautomatisierung',
+      summary:
+        'Wiederkehrende Aufgaben erledigen sich von selbst: Lieferantenbestellungen, Benachrichtigungen, Abgleiche oder Berichte. Weniger Fehler, mehr Zeit für das Wesentliche.',
+      includes: ['Abläufe zwischen Systemen', 'Alarme und Hinweise', 'Automatische Berichte'],
+    },
+    ai: {
+      title: 'KI für Unternehmen',
+      summary:
+        'Assistenten, die per WhatsApp oder auf der Website antworten, mit den echten Daten Ihres Unternehmens. So entscheiden Sie auf Basis von Fakten statt aus dem Bauch heraus.',
+      includes: ['Assistenten und Chatbots', 'Abfragen Ihrer Daten', 'Dokumentenklassifizierung'],
+    },
+    erp: {
+      title: 'ERP-, CRM- und POS-Systeme',
+      summary:
+        'Lager, Verkauf, Rechnungen, Kunden und Buchhaltung an einem Ort. Passend zu Ihrer Arbeitsweise, nicht umgekehrt.',
+      includes: ['Kasse und Rechnungen', 'CRM mit Vertriebstrichter', 'Buchhaltung und Lager'],
+    },
+    digital: {
+      title: 'Digitale Transformation',
+      summary:
+        'Wir begleiten Sie von Papier und Tabellen hin zu digitalen Abläufen, Schritt für Schritt, und schulen Ihr Team auf dem Weg.',
+      includes: ['Prozessanalyse', 'Datenmigration', 'Teamschulung'],
+    },
+  },
+  demosIntro: {
+    eyebrow: '02 — Demos',
+    title: 'Ihr Wachstum, unsere Technologie.',
+    lead: 'Keine Screenshots: Ein echtes System läuft in Ihrem Browser. Verkaufen Sie an der Kasse oder im Shop und sehen Sie, wie sich Lager, CRM, Buchhaltung und Dashboard aktualisieren.',
+    note: 'Alle Daten sind Testdaten und werden nur in diesem Browser gespeichert.',
+  },
+  processIntro: {
+    eyebrow: '03 — Ablauf',
+    title: 'Starke Lösungen für Unternehmen, die wachsen wollen.',
+  },
+  process: [
+    {
+      title: 'Analyse',
+      text: 'Wir hören zu, wie Ihr Team arbeitet, finden heraus, wo Zeit und Geld verloren gehen, und schlagen Ihnen einen Plan zum Festpreis vor.',
+    },
+    {
+      title: 'Design',
+      text: 'Ein klickbarer Prototyp, bevor wir Code schreiben. Sie testen ihn, korrigieren ihn, und erst dann bauen wir.',
+    },
+    {
+      title: 'Etappenweise Umsetzung',
+      text: 'Alle zwei Wochen eine Lieferung, die Sie sofort nutzen können. Sie sehen den echten Fortschritt und legen die Prioritäten mit uns fest.',
+    },
+    {
+      title: 'Betreuung',
+      text: 'Hosting, Backups, Updates und direkter Support. Ihr System wächst mit Ihnen weiter.',
+    },
+  ],
+  guarantees: [
+    { title: 'Immer online', text: 'Cloud-Infrastruktur mit täglichen Backups.' },
+    { title: 'Ihre Daten gehören Ihnen', text: 'Jederzeit exportierbar, ohne Bindung.' },
+    { title: 'Läuft auf jedem Gerät', text: 'Computer, Tablet oder Smartphone, ohne Installation.' },
+  ],
+  contact: {
+    eyebrow: '04 — Kontakt',
+    title: 'Wir bringen Ihr Geschäft voran.',
+    lead: 'Erzählen Sie uns, was Sie brauchen, und wir antworten Ihnen per WhatsApp mit einem unverbindlichen Angebot.',
+    response: 'Wir antworten während der Geschäftszeiten, meist in weniger als einer Stunde.',
+    direct: 'Direkt schreiben',
+    whatsappDefault: 'Hallo, ich habe Ihre Website gesehen und hätte gern Informationen zu einer Lösung für mein Unternehmen.',
+    greeting: 'Hallo, ich bin {name}.',
+    greetingCompany: 'Hallo, ich bin {name} von {company}.',
+    interest: 'Mich interessiert: {service}.',
+    form: {
+      name: 'Ihr Name',
+      company: 'Unternehmen',
+      service: 'Ihr Interesse',
+      message: 'Erzählen Sie uns mehr',
+      messagePlaceholder: 'z. B.: Unser Lager läuft über Excel und wir möchten online verkaufen.',
+      submit: 'Per WhatsApp senden',
+      anyService: 'Weiß ich noch nicht',
+    },
+  },
+  footer: {
+    slogan: 'Wir machen aus Geschäften Chancen.',
+    rights: 'Alle Rechte vorbehalten.',
+  },
+  notFound: {
+    title: 'Seite nicht gefunden',
+    label: 'Fehler 404',
+    heading: 'Hier geht es nicht weiter.',
+    text: 'Die gesuchte Seite existiert nicht oder wurde verschoben.',
+    back: 'Zur Startseite',
+  },
+}

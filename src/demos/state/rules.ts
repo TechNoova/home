@@ -1,26 +1,9 @@
 import { DEMO } from '@/constants'
 import type { Product, PurchaseOrder, RuleId } from '../types'
 import { type Draft, log, nextId, update } from './core'
+import { fill, t } from '../text/runtime'
 
 /** Automation rules: what runs on its own after a sale or a stock change. */
-
-export const RULE_LABELS: Record<RuleId, { title: string; trigger: string; action: string }> = {
-  ledger: {
-    title: 'Venta → Contabilidad',
-    trigger: 'Cuando se emite una factura',
-    action: 'registra el ingreso en contabilidad',
-  },
-  crm: {
-    title: 'Venta → CRM',
-    trigger: 'Cuando compra alguien',
-    action: 'crea o actualiza su ficha y lo pasa a «Cliente»',
-  },
-  reorder: {
-    title: 'Stock bajo → Orden de compra',
-    trigger: 'Cuando un producto baja de su mínimo',
-    action: 'genera la orden de compra al proveedor',
-  },
-}
 
 export function createReorder(draft: Draft, product: Product): void {
   const alreadyOpen = draft.orders.some((order) => order.productId === product.id && order.status === 'open')
@@ -37,12 +20,13 @@ export function createReorder(draft: Draft, product: Product): void {
     createdAt: new Date().toISOString(),
   }
   draft.orders = [order, ...draft.orders]
-  log(draft, 'reorder', `${order.number}: ${qty} × ${product.name} (stock ${product.stock}, mínimo ${product.min}).`)
+  log(draft, 'reorder', fill(t().log.reorder, { number: order.number, qty, name: product.name, stock: product.stock, min: product.min }))
 }
 
 export function toggleRule(rule: RuleId): void {
   update((draft) => {
     draft.rules[rule] = !draft.rules[rule]
-    log(draft, 'system', `Regla «${RULE_LABELS[rule].title}» ${draft.rules[rule] ? 'activada' : 'desactivada'}.`)
+    const title = t().automation.rule[rule].title
+    log(draft, 'system', fill(draft.rules[rule] ? t().log.ruleOn : t().log.ruleOff, { title }))
   })
 }

@@ -2,6 +2,7 @@ import { DEMO } from '@/constants'
 import type { Product, Result } from '../types'
 import { log, nextId, update } from './core'
 import { createReorder } from './rules'
+import { fill, t } from '../text/runtime'
 
 /** Products, stock and purchase orders. */
 
@@ -16,9 +17,9 @@ export interface ProductInput {
 
 export function addProduct(input: ProductInput): Result<Product> {
   const name = input.name.trim()
-  if (!name) return { ok: false, error: 'El producto necesita un nombre.' }
-  if (input.price <= 0) return { ok: false, error: 'El precio debe ser mayor que cero.' }
-  if (input.stock < 0 || input.min < 0) return { ok: false, error: 'Las cantidades no pueden ser negativas.' }
+  if (!name) return { ok: false, error: t().errors.productName }
+  if (input.price <= 0) return { ok: false, error: t().errors.price }
+  if (input.stock < 0 || input.min < 0) return { ok: false, error: t().errors.negative }
 
   let product: Product | undefined
   update((draft) => {
@@ -27,16 +28,16 @@ export function addProduct(input: ProductInput): Result<Product> {
       id,
       sku: `NEW-${id.slice(1)}`,
       name,
-      category: input.category.trim() || 'General',
+      category: input.category.trim() || t().ledger.general,
       stock: input.stock,
       min: input.min,
       price: input.price,
       cost: input.cost > 0 ? input.cost : Math.round(input.price * DEMO.defaultCostRatio),
     }
     draft.products = [...draft.products, product]
-    log(draft, 'system', `Producto creado: ${name}.`)
+    log(draft, 'system', fill(t().log.productCreated, { name }))
   })
-  return product ? { ok: true, value: product } : { ok: false, error: 'No se pudo crear el producto.' }
+  return product ? { ok: true, value: product } : { ok: false, error: t().errors.productFailed }
 }
 
 export function adjustStock(productId: string, delta: number): void {
@@ -54,7 +55,7 @@ export function removeProduct(productId: string): void {
     if (!product) return
     draft.products = draft.products.filter((item) => item.id !== productId)
     draft.orders = draft.orders.filter((order) => order.productId !== productId || order.status === 'received')
-    log(draft, 'system', `Producto eliminado: ${product.name}.`)
+    log(draft, 'system', fill(t().log.productRemoved, { name: product.name }))
   })
 }
 
@@ -72,21 +73,21 @@ export function receiveOrder(orderId: string): void {
     order.status = 'received'
     const product = draft.products.find((item) => item.id === order.productId)
     if (product) product.stock += order.qty
-    log(draft, 'system', `${order.number} recibida: +${order.qty} ${order.productName}.`)
+    log(draft, 'system', fill(t().log.orderReceived, { number: order.number, qty: order.qty, name: order.productName }))
     if (draft.rules.ledger) {
       draft.ledger = [
         {
           id: nextId(draft, 'l'),
           date: new Date().toISOString(),
-          concept: `Compra ${order.number}`,
-          category: 'Proveedores',
+          concept: fill(t().ledger.purchase, { number: order.number }),
+          category: t().ledger.suppliers,
           amount: order.cost,
           type: 'expense',
           ref: order.number,
         },
         ...draft.ledger,
       ]
-      log(draft, 'ledger', `Gasto de ${order.number} registrado en contabilidad.`)
+      log(draft, 'ledger', fill(t().log.expenseLogged, { number: order.number }))
     }
   })
 }

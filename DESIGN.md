@@ -38,11 +38,30 @@ Inter (variable) para todo, JetBrains Mono solo para etiquetas.
 
 ## Movimiento
 
-- **La página está viva.** El campo de puntos aparece en el hero, los servicios, las demos, el proceso y el contacto. Respira con una ola lenta, late con ondas que salen solas cada pocos segundos, se agrupa alrededor del ratón y lanza una onda al hacer clic o tocar. Cada canvas se pausa fuera de pantalla.
-- **Scroll con GSAP.** Los títulos suben palabra por palabra, las etiquetas se «descifran», los bloques suben con fundido, las líneas del proceso se dibujan, la ventana de demos se asienta ligada al scroll y una barra bajo el menú marca el progreso.
+- **Scroll suave con Lenis**, sincronizado con GSAP. El scroll táctil del móvil sigue siendo nativo.
+- **La página está viva.** El campo de puntos aparece en el hero, los servicios, las demos, el proceso y el contacto:
+  - respira con una ola lenta;
+  - late con ondas que salen solas cada pocos segundos;
+  - se agrupa alrededor del ratón y lanza una onda al hacer clic o tocar;
+  - se aviva y se inclina según la velocidad y la dirección del scroll.
+
+  Cada canvas se pausa fuera de pantalla.
+- **Al hacer scroll:**
+  - los títulos suben palabra por palabra (carácter a carácter en chino);
+  - las etiquetas se «descifran»;
+  - las entradillas se iluminan palabra a palabra;
+  - las filas de servicios se inclinan con la velocidad;
+  - la banda de servicios acelera y cambia de sentido;
+  - la ventana de demos se asienta;
+  - el proceso se queda fijo mientras un riel se llena y cada paso se enciende;
+  - una barra bajo el menú marca el progreso.
 - **Ratón.** Los botones principales son magnéticos.
-- Con `prefers-reduced-motion` nada se mueve y todo se ve desde el principio.
-- Reglas técnicas en [AGENTS.md](AGENTS.md#movimiento-gsap).
+- Con `prefers-reduced-motion` no hay scroll suave ni animaciones, y todo se ve desde el principio.
+- Reglas técnicas en [AGENTS.md](AGENTS.md#movimiento-gsap--lenis).
+
+## Logo
+
+Una «T» dentro de un anillo abierto, como un botón de encendido. Se dibuja en SVG con `currentColor`, en el azul de acento ([`LogoMark.astro`](src/components/LogoMark.astro)), junto al nombre TechNoova en `--ink`. El favicon es la misma marca.
 
 ## Demos
 

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { DEMO } from '@/constants'
-import { GREETING, SUGGESTIONS, reply } from '../assistant'
+import { reply } from '../assistant'
 import { state } from '../store'
+import { t } from '../text/runtime'
 
 interface Message {
   id: number
@@ -10,7 +11,8 @@ interface Message {
 }
 
 export function Assistant() {
-  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: 'bot', text: GREETING }])
+  const text = t().assistant
+  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: 'bot', text: text.greeting }])
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
   const list = useRef<HTMLDivElement>(null)
@@ -38,18 +40,18 @@ export function Assistant() {
   return (
     <>
       <div class="d-head">
-        <h3>Asistente con tus datos</h3>
-        <p>Responde con el inventario, las ventas y el CRM de esta demo.</p>
+        <h3>{text.title}</h3>
+        <p>{text.subtitle}</p>
       </div>
       <div class="d-chat">
-        <div class="d-messages" ref={list} role="log" aria-live="polite" aria-label="Conversación">
+        <div class="d-messages" data-lenis-prevent ref={list} role="log" aria-live="polite" aria-label={text.conversation}>
           {messages.map((message) => (
             <p key={message.id} class={`d-msg ${message.from}`}>
               {message.text}
             </p>
           ))}
           {typing && (
-            <p class="d-msg bot" aria-label="Escribiendo">
+            <p class="d-msg bot" aria-label={text.typing}>
               <span class="d-typing" aria-hidden="true">
                 <span />
                 <span />
@@ -58,8 +60,8 @@ export function Assistant() {
             </p>
           )}
         </div>
-        <div class="d-chips" role="group" aria-label="Preguntas sugeridas">
-          {SUGGESTIONS.map((suggestion) => (
+        <div class="d-chips" data-lenis-prevent role="group" aria-label={text.suggestionsLabel}>
+          {text.suggestions.map((suggestion) => (
             <button key={suggestion} type="button" class="d-chip" onClick={() => ask(suggestion)}>
               {suggestion}
             </button>
@@ -74,20 +76,19 @@ export function Assistant() {
         >
           <input
             class="d-input"
-            placeholder="Escribe una pregunta"
-            aria-label="Pregunta"
+            placeholder={text.placeholder}
+            aria-label={text.questionLabel}
             maxLength={200}
             value={draft}
             onInput={(event) => setDraft((event.currentTarget as HTMLInputElement).value)}
           />
           <button type="submit" class="d-btn primary" disabled={!draft.trim() || typing}>
-            Enviar
+            {text.send}
           </button>
         </form>
       </div>
       <p class="d-sub" style={{ marginTop: '0.75rem' }}>
-        En esta demo las respuestas se calculan en tu navegador. En producción conectamos un modelo de lenguaje a los
-        datos reales de tu empresa.
+        {text.disclaimer}
       </p>
     </>
   )

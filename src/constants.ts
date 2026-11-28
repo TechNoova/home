@@ -25,6 +25,9 @@ export const FIELD = Object.freeze({
   pulsePush: 5,
   autoPulseStrength: 0.8,
   maxPulses: 5,
+  energySpeed: 2.5,
+  energyGlow: 0.18,
+  energyLean: 10,
 })
 
 /** Scroll and pointer motion with GSAP (src/scripts/motion/). Times in seconds. */
@@ -46,6 +49,18 @@ export const MOTION = Object.freeze({
   scrambleChars: 'upperCase',
   scrambleDuration: 0.8,
   refreshDebounceMs: 200,
+  /** Lenis smooth scroll. */
+  lerp: 0.1,
+  wheelMultiplier: 1,
+  /** Lenis velocity (px per frame) that counts as full scroll energy. */
+  energyMaxVelocity: 40,
+  energyDecay: 0.6,
+  skewMax: 4,
+  skewPerVelocity: 0.12,
+  marqueeSeconds: 28,
+  marqueeBoost: 0.08,
+  processScroll: '+=150%',
+  scrubTextFrom: 0.18,
 })
 
 /** DOM hooks the motion scripts look for. Markup sets these data attributes. */
@@ -61,17 +76,24 @@ export const MOTION_HOOK = Object.freeze({
   parallax: '[data-parallax]',
   progress: '[data-progress]',
   heroIntro: '[data-hero-intro]',
+  skew: '[data-skew]',
+  marquee: '[data-marquee]',
+  marqueeTrack: '[data-marquee-track]',
+  process: '[data-process]',
+  processStep: '[data-process-step]',
+  processRail: '[data-process-rail]',
+  scrubText: '[data-scrub-text]',
 })
 
 export const DEMO = Object.freeze({
   storageKey: 'technova-demo',
-  stateVersion: 2,
+  stateVersion: 3,
   activityLimit: 40,
   reorderMultiplier: 3,
   taxRate: 0.19,
-  locale: 'es-CO',
+  /** Formatting locale until the page language is installed (src/demos/text/runtime.ts). */
+  intlFallback: 'es-CO',
   currency: 'COP',
-  storeName: 'Café Altura (demo)',
   hashPrefix: '#demo-',
   typingMs: 450,
   chartDays: 7,

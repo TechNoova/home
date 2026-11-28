@@ -1,0 +1,111 @@
+---
+import { LOCALES, LOCALE_META, homePath, toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
+---
+
+<details class="lang" data-lang-menu>
+  <summary class="t-label" aria-label={`${t.ui.language}: ${LOCALE_META[lang].label}`}>
+    {LOCALE_META[lang].short}<span class="caret" aria-hidden="true"></span>
+  </summary>
+  <ul>
+    {
+      LOCALES.map((code) => (
+        <li>
+          <a
+            href={homePath(code)}
+            hreflang={LOCALE_META[code].html}
+            lang={LOCALE_META[code].html}
+            aria-current={code === lang ? 'true' : undefined}
+          >
+            {LOCALE_META[code].label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  // Close the menu when clicking outside or pressing Escape.
+  document.querySelectorAll<HTMLDetailsElement>('[data-lang-menu]').forEach((menu) => {
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false
+    })
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') menu.open = false
+    })
+  })
+</script>
+
+<style>
+  .lang {
+    position: relative;
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    transition: border-color var(--t);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  .lang[open] summary {
+    border-color: var(--accent);
+  }
+  .caret {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 60;
+    min-width: 10rem;
+    list-style: none;
+    padding: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    box-shadow: 0 16px 40px -16px rgb(10 26 51 / 0.25);
+  }
+  a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: var(--text-small);
+    text-decoration: none;
+    color: var(--muted);
+    transition:
+      color var(--t),
+      background-color var(--t);
+  }
+  a:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  a[aria-current='true'] {
+    color: var(--accent);
+  }
+  @media (max-width: 820px) {
+    ul {
+      position: static;
+      margin-top: var(--s-1);
+      box-shadow: none;
+    }
+  }
+</style>

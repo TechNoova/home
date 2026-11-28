@@ -1,26 +1,30 @@
 ---
 import Eyebrow from './Eyebrow.astro'
 import Field from './Field.astro'
-import { HERO } from '@/data/site'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+import { ANCHOR } from '@/data/site'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <Field variant="hero" />
   <div class="wrap inner" data-parallax>
-    <Eyebrow text={HERO.eyebrow} />
-    <h1 id="hero-title" class="t-display title" data-split="hero">{HERO.title}</h1>
-    <p class="t-lead muted lead" data-hero-intro>{HERO.lead}</p>
+    <Eyebrow text={t.hero.eyebrow} />
+    <h1 id="hero-title" class="t-display title" data-split="hero">{t.hero.title}</h1>
+    <p class="t-lead muted lead" data-hero-intro>{t.hero.lead}</p>
     <div class="actions" data-hero-intro>
-      <a href={HERO.primary.href} class="btn btn-primary" data-magnet>
-        {HERO.primary.label} <span class="arrow" aria-hidden="true">→</span>
+      <a href={`#${ANCHOR.demos}`} class="btn btn-primary" data-magnet>
+        {t.hero.primary} <span class="arrow" aria-hidden="true">→</span>
       </a>
-      <a href={HERO.secondary.href} class="btn btn-ghost" data-magnet>{HERO.secondary.label}</a>
+      <a href={`#${ANCHOR.contact}`} class="btn btn-ghost" data-magnet>{t.hero.secondary}</a>
     </div>
   </div>
   <div class="wrap">
     <dl class="facts" data-hero-intro>
       {
-        HERO.facts.map((fact) => (
+        t.hero.facts.map((fact) => (
           <div>
             <dt class="t-label muted">{fact.label}</dt>
             <dd class="t-small">{fact.value}</dd>

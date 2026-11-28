@@ -1,11 +1,15 @@
 ---
 import Eyebrow from './Eyebrow.astro'
 import Field from './Field.astro'
-import { CONTACT, SERVICES, WHATSAPP_DEFAULT } from '@/data/site'
+import { ANCHOR, SERVICES, whatsappUrl } from '@/data/site'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+const t = landingText(toLang(Astro.currentLocale))
+const CONTACT = t.contact
 const { form } = CONTACT
 ---
 
-<section id="contacto" class="contact alive" aria-labelledby="contact-title">
+<section id={ANCHOR.contact} class="contact alive" aria-labelledby="contact-title">
   <Field variant="inverse" intensity={0.7} />
   <div class="wrap grid">
     <div>
@@ -14,11 +18,18 @@ const { form } = CONTACT
       <p class="t-lead lead" data-reveal>{CONTACT.lead}</p>
       <p class="t-small note">
         {CONTACT.response}
-        <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener">Escribir directamente</a>
+        <a href={whatsappUrl(CONTACT.whatsappDefault)} target="_blank" rel="noopener">{CONTACT.direct}</a>
       </p>
     </div>
 
-    <form class="form" data-contact-form data-reveal>
+    <form
+      class="form"
+      data-contact-form
+      data-reveal
+      data-greeting={CONTACT.greeting}
+      data-greeting-company={CONTACT.greetingCompany}
+      data-interest={CONTACT.interest}
+    >
       <label>
         <span class="t-label">{form.name}</span>
         <input name="name" required autocomplete="name" maxlength="80" />
@@ -31,7 +42,7 @@ const { form } = CONTACT
         <span class="t-label">{form.service}</span>
         <select name="service">
           <option value="">{form.anyService}</option>
-          {SERVICES.map((service) => <option value={service.title}>{service.title}</option>)}
+          {SERVICES.map((service) => <option value={t.services[service.id].title}>{t.services[service.id].title}</option>)}
         </select>
       </label>
       <label class="full">
@@ -47,15 +58,18 @@ const { form } = CONTACT
 
 <script>
   import { whatsappUrl } from '@/data/site'
+  import { fill } from '@/i18n/locales'
 
   const formEl = document.querySelector<HTMLFormElement>('[data-contact-form]')
   formEl?.addEventListener('submit', (event) => {
     event.preventDefault()
     const data = new FormData(formEl)
     const read = (key: string) => String(data.get(key) ?? '').trim()
+    const { greeting = '', greetingCompany = '', interest = '' } = formEl.dataset
+    const values = { name: read('name'), company: read('company'), service: read('service') }
     const lines = [
-      `Hola, soy ${read('name')}${read('company') ? ` de ${read('company')}` : ''}.`,
-      read('service') ? `Me interesa: ${read('service')}.` : '',
+      fill(values.company ? greetingCompany : greeting, values),
+      values.service ? fill(interest, values) : '',
       read('message'),
     ].filter(Boolean)
     window.open(whatsappUrl(lines.join('\n')), '_blank', 'noopener')

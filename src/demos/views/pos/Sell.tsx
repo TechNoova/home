@@ -1,16 +1,18 @@
 import { useState } from 'preact/hooks'
-import { DEMO } from '@/constants'
 import { formatMoney, normalize } from '../../format'
 import { sell, state } from '../../store'
 import type { Invoice } from '../../types'
 import { CartLines } from '../../ui/CartLines'
 import { inputValue } from '../../ui/input'
 import { useCart } from '../../ui/useCart'
+import { fill, t } from '../../text/runtime'
+import { taxLabel } from '../../invoice'
 
 /** Counter sale: tap products into a ticket, charge and invoice. */
 export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
   const { products, customers } = state.value
   const cart = useCart(products)
+  const text = t()
   const [customer, setCustomer] = useState('')
   const [query, setQuery] = useState('')
   const [error, setError] = useState('')
@@ -41,10 +43,10 @@ export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
       {last && (
         <div class="d-toast" role="status">
           <span>
-            {last.number} cobrada por {formatMoney(last.total)}. Stock, CRM y contabilidad actualizados.
+            {fill(text.pos.charged, { number: last.number, total: formatMoney(last.total) })}
           </span>
           <button type="button" class="d-btn small" onClick={() => onInvoice(last)}>
-            Ver factura
+            {text.pos.seeInvoice}
           </button>
         </div>
       )}
@@ -54,8 +56,8 @@ export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
             <input
               class="d-input"
               type="search"
-              placeholder="Buscar producto"
-              aria-label="Buscar producto"
+              placeholder={text.pos.searchProduct}
+              aria-label={text.pos.searchProduct}
               value={query}
               onInput={(event) => setQuery(inputValue(event))}
             />
@@ -74,7 +76,7 @@ export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
                   <strong>{product.name}</strong>
                   <span class="d-money">{formatMoney(product.price)}</span>
                   <span class={`d-badge ${product.stock <= product.min ? 'warn' : ''}`}>
-                    {product.stock === 0 ? 'Agotado' : `${left} disp.`}
+                    {product.stock === 0 ? text.pos.soldOut : fill(text.pos.available, { count: left })}
                   </span>
                 </button>
               )
@@ -82,15 +84,15 @@ export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
           </div>
         </div>
 
-        <form class="d-ticket" onSubmit={checkout} aria-label="Ticket de venta">
-          <span class="d-label">Ticket</span>
-          <CartLines lines={cart.lines} empty="Toca un producto para añadirlo." onQty={setQty} />
+        <form class="d-ticket" onSubmit={checkout} aria-label={text.pos.ticketLabel}>
+          <span class="d-label">{text.pos.ticket}</span>
+          <CartLines lines={cart.lines} empty={text.pos.ticketEmpty} onQty={setQty} />
           <label class="d-field">
-            <span>Cliente</span>
+            <span>{text.common.customer}</span>
             <input
               class="d-input"
               list="d-customers"
-              placeholder="Nombre del cliente"
+              placeholder={text.pos.customerPlaceholder}
               value={customer}
               onInput={(event) => setCustomer(inputValue(event))}
             />
@@ -101,11 +103,11 @@ export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
             </datalist>
           </label>
           <div class="d-totals">
-            <span class="d-sub">Subtotal</span>
+            <span class="d-sub">{text.common.subtotal}</span>
             <span class="d-num">{formatMoney(cart.totals.subtotal)}</span>
-            <span class="d-sub">IVA {DEMO.taxRate * 100} %</span>
+            <span class="d-sub">{taxLabel()}</span>
             <span class="d-num">{formatMoney(cart.totals.tax)}</span>
-            <span class="grand">Total</span>
+            <span class="grand">{text.common.total}</span>
             <span class="grand d-num">{formatMoney(cart.totals.total)}</span>
           </div>
           {error && (
@@ -114,7 +116,7 @@ export function Sell({ onInvoice }: { onInvoice: (invoice: Invoice) => void }) {
             </p>
           )}
           <button type="submit" class="d-btn primary" disabled={cart.lines.length === 0}>
-            Cobrar y facturar
+            {text.pos.charge}
           </button>
         </form>
       </div>

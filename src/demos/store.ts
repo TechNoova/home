@@ -5,8 +5,8 @@
  * Views import from here; the logic lives in state/.
  */
 
-export { categories, hydrate, lowStock, openOrders, resetDemo, state } from './state/core'
-export { RULE_LABELS, toggleRule } from './state/rules'
+export { categories, hydrate, lowStock, openOrders, resetDemo, seedState, state } from './state/core'
+export { toggleRule } from './state/rules'
 export { sell } from './state/sales'
 export { addProduct, adjustStock, receiveOrder, removeProduct, requestReorder } from './state/inventory'
 export type { ProductInput } from './state/inventory'

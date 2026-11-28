@@ -1,19 +1,23 @@
 ---
 import SectionHead from './SectionHead.astro'
 import Field from './Field.astro'
-import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+import { ANCHOR } from '@/data/site'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
 ---
 
-<section id="proceso" class="section soft alive" aria-labelledby="process-title">
+<section id={ANCHOR.process} class="section soft alive" aria-labelledby="process-title" data-process>
   <Field variant="corner-left" />
   <div class="wrap">
-    <SectionHead id="process-title" {...PROCESS_INTRO} />
-    <ol class="steps" data-reveal-group>
+    <SectionHead id="process-title" {...t.processIntro} />
+    <div class="rail-track" aria-hidden="true"><span class="rail" data-process-rail></span></div>
+    <ol class="steps">
       {
-        PROCESS.map((step, index) => (
-          <li>
-            <span class="rule" data-line aria-hidden="true" />
-            <span class="t-label step-num">Paso {String(index + 1).padStart(2, '0')}</span>
+        t.process.map((step, index) => (
+          <li data-process-step>
+            <span class="t-label step-num">{t.ui.step} {String(index + 1).padStart(2, '0')}</span>
             <h3 class="t-item">{step.title}</h3>
             <p class="t-small muted">{step.text}</p>
           </li>
@@ -22,7 +26,7 @@ import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
     </ol>
     <ul class="guarantees" data-reveal-group>
       {
-        GUARANTEES.map((item) => (
+        t.guarantees.map((item) => (
           <li>
             <strong class="t-small">{item.title}</strong>
             <span class="t-small muted">{item.text}</span>
@@ -44,17 +48,19 @@ import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--s-4);
   }
-  .steps li {
-    position: relative;
-    padding-top: var(--s-3);
+  .rail-track {
+    height: 2px;
+    background: var(--line);
+    margin-bottom: var(--s-3);
   }
-  .rule {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--line-strong);
+  .rail {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+  .steps li {
+    padding-top: var(--s-1);
   }
   .step-num {
     color: var(--accent);

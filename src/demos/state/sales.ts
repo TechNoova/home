@@ -2,20 +2,21 @@ import type { CartLine, Channel, Invoice, Product, Result } from '../types'
 import { invoiceNumber, invoiceTotals } from '../seed'
 import { findCustomerByName, log, nextId, state, update } from './core'
 import { createReorder } from './rules'
+import { fill, t } from '../text/runtime'
 
 /** Sales from the POS and the online shop, with their automations. */
 
 export function sell(customerName: string, cart: CartLine[], channel: Channel): Result<Invoice> {
   const name = customerName.trim()
-  if (!name) return { ok: false, error: 'Indica el nombre del cliente.' }
-  if (cart.length === 0) return { ok: false, error: 'Añade al menos un producto.' }
+  if (!name) return { ok: false, error: t().errors.customerName }
+  if (cart.length === 0) return { ok: false, error: t().errors.emptyCart }
 
   const current = state.value
   for (const line of cart) {
     const product = current.products.find((item) => item.id === line.productId)
-    if (!product) return { ok: false, error: 'Un producto ya no existe.' }
-    if (line.qty <= 0) return { ok: false, error: `Cantidad no válida para ${product.name}.` }
-    if (line.qty > product.stock) return { ok: false, error: `Solo quedan ${product.stock} de ${product.name}.` }
+    if (!product) return { ok: false, error: t().errors.productGone }
+    if (line.qty <= 0) return { ok: false, error: fill(t().errors.badQty, { name: product.name }) }
+    if (line.qty > product.stock) return { ok: false, error: fill(t().errors.notEnough, { stock: product.stock, name: product.name }) }
   }
 
   let invoice: Invoice | undefined
@@ -39,10 +40,10 @@ export function sell(customerName: string, cart: CartLine[], channel: Channel): 
           notes: [],
         }
         draft.customers = [customer, ...draft.customers]
-        log(draft, 'crm', `Nueva ficha de cliente: ${name}.`)
+        log(draft, 'crm', fill(t().log.newCustomer, { name }))
       } else if (customer.stage !== 'customer') {
         customer.stage = 'customer'
-        log(draft, 'crm', `${customer.name} pasa a «Cliente» tras su compra.`)
+        log(draft, 'crm', fill(t().log.promoted, { name: customer.name }))
       }
     }
 
@@ -58,22 +59,23 @@ export function sell(customerName: string, cart: CartLine[], channel: Channel): 
       ...invoiceTotals(lines),
     }
     draft.invoices = [invoice, ...draft.invoices]
-    log(draft, 'system', `${number} emitida (${channel === 'web' ? 'tienda online' : 'punto de venta'}).`)
+    const channelName = channel === 'web' ? t().log.channelWeb : t().log.channelPos
+    log(draft, 'system', fill(t().log.invoiceIssued, { number, channel: channelName }))
 
     if (draft.rules.ledger) {
       draft.ledger = [
         {
           id: nextId(draft, 'l'),
           date: invoice.date,
-          concept: `Venta ${number}`,
-          category: channel === 'web' ? 'Ventas online' : 'Ventas tienda',
+          concept: fill(t().ledger.sale, { number }),
+          category: channel === 'web' ? t().ledger.salesOnline : t().ledger.salesStore,
           amount: invoice.total,
           type: 'income',
           ref: number,
         },
         ...draft.ledger,
       ]
-      log(draft, 'ledger', `Ingreso de ${number} registrado en contabilidad.`)
+      log(draft, 'ledger', fill(t().log.incomeLogged, { number }))
     }
 
     if (draft.rules.reorder) {
@@ -84,5 +86,5 @@ export function sell(customerName: string, cart: CartLine[], channel: Channel): 
     }
   })
 
-  return invoice ? { ok: true, value: invoice } : { ok: false, error: 'No se pudo crear la factura.' }
+  return invoice ? { ok: true, value: invoice } : { ok: false, error: t().errors.invoiceFailed }
 }

@@ -2,6 +2,7 @@ import { dayKey, formatCompact, formatMoney, formatTime, formatWeekday, isSameDa
 import { lowStock, openOrders, state } from '../store'
 
 import { DEMO } from '@/constants'
+import { fill, t } from '../text/runtime'
 
 const DAYS = DEMO.chartDays
 const CHART_W = DEMO.chartWidth
@@ -43,43 +44,46 @@ export function Panel() {
   const top = [...units.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4)
   const topMax = top[0]?.[1] ?? 1
 
+  const text = t()
+  const copy = text.panel
   const barW = CHART_W / DAYS
-  const chartLabel = `Ventas de los últimos ${DAYS} días: ${series
-    .map((point) => `${formatWeekday(point.date)} ${formatMoney(point.total)}`)
-    .join(', ')}`
+  const chartLabel = fill(copy.chartLabel, {
+    days: DAYS,
+    values: series.map((point) => `${formatWeekday(point.date)} ${formatMoney(point.total)}`).join(', '),
+  })
 
   return (
     <>
       <div class="d-head">
-        <h3>Panel del negocio</h3>
-        <p>Se actualiza con cada venta, compra o movimiento.</p>
+        <h3>{copy.title}</h3>
+        <p>{copy.subtitle}</p>
       </div>
 
       <div class="d-kpis">
         <div class="d-kpi">
-          <span class="d-label">Ventas hoy</span>
+          <span class="d-label">{copy.salesToday}</span>
           <strong>{formatMoney(todayTotal)}</strong>
         </div>
         <div class="d-kpi">
-          <span class="d-label">Últimos 7 días</span>
+          <span class="d-label">{copy.lastDays}</span>
           <strong>{formatMoney(weekTotal)}</strong>
         </div>
         <div class="d-kpi">
-          <span class="d-label">Ticket medio</span>
+          <span class="d-label">{copy.averageTicket}</span>
           <strong>{formatMoney(Math.round(average))}</strong>
         </div>
         <div class="d-kpi">
-          <span class="d-label">Stock bajo</span>
+          <span class="d-label">{copy.lowStock}</span>
           <strong class={lowStock.value.length ? 'warn' : ''}>
             {lowStock.value.length}
             <span class="d-sub" style={{ display: 'inline', fontSize: '0.8125rem' }}>
               {' '}
-              · {openOrders.value.length} OC abiertas
+              · {fill(copy.openOrders, { count: openOrders.value.length })}
             </span>
           </strong>
         </div>
         <div class="d-kpi">
-          <span class="d-label">Clientes</span>
+          <span class="d-label">{copy.customers}</span>
           <strong>{customers.filter((customer) => customer.stage === 'customer').length}</strong>
         </div>
       </div>
@@ -87,7 +91,7 @@ export function Panel() {
       <div class="d-cols">
         <div>
           <div class="d-block">
-            <span class="d-label">Ventas por día</span>
+            <span class="d-label">{copy.salesByDay}</span>
             <svg class="d-chart" viewBox={`0 0 ${CHART_W} ${CHART_H + LABEL_H}`} role="img" aria-label={chartLabel}>
               {series.map((point, index) => {
                 const h = Math.max(2, (point.total / max) * (CHART_H - 20))
@@ -101,7 +105,7 @@ export function Panel() {
                       {point.total ? formatCompact(point.total) : ''}
                     </text>
                     <text x={x + w / 2} y={CHART_H + 14} text-anchor="middle">
-                      {isToday ? 'hoy' : formatWeekday(point.date)}
+                      {isToday ? text.common.today : formatWeekday(point.date)}
                     </text>
                   </g>
                 )
@@ -110,11 +114,11 @@ export function Panel() {
           </div>
 
           <div class="d-block">
-            <span class="d-label">Ingresos y gastos</span>
+            <span class="d-label">{copy.flow}</span>
             <ul class="d-list">
               <li style={{ display: 'block' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.375rem' }}>
-                  <span>Ingresos</span>
+                  <span>{copy.income}</span>
                   <span class="d-money">{formatMoney(income)}</span>
                 </div>
                 <div class="d-meter">
@@ -123,7 +127,7 @@ export function Panel() {
               </li>
               <li style={{ display: 'block' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.375rem' }}>
-                  <span>Gastos</span>
+                  <span>{copy.expenses}</span>
                   <span class="d-money">{formatMoney(expense)}</span>
                 </div>
                 <div class="d-meter expense">
@@ -136,7 +140,7 @@ export function Panel() {
 
         <div>
           <div class="d-block">
-            <span class="d-label">Más vendidos (uds.)</span>
+            <span class="d-label">{copy.bestSellers}</span>
             <ul class="d-list">
               {top.map(([name, qty]) => (
                 <li key={name} style={{ display: 'block' }}>
@@ -153,8 +157,8 @@ export function Panel() {
           </div>
 
           <div class="d-block">
-            <span class="d-label">Actividad reciente</span>
-            <ul class="d-log">
+            <span class="d-label">{copy.activity}</span>
+            <ul class="d-log" data-lenis-prevent>
               {activity.slice(0, 5).map((item) => (
                 <li key={item.id}>
                   <time dateTime={item.at}>{formatTime(item.at)}</time>

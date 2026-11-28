@@ -1,25 +1,33 @@
 import { DEMO } from '@/constants'
+import { fill, t } from './text/runtime'
+import type { DemoText } from './text/es'
 import type { Customer, DemoState, Invoice, InvoiceLine, LedgerEntry, Product } from './types'
 
 /** Demo business: a specialty coffee shop that sells in store and online. */
 
-const PRODUCTS: Product[] = [
-  { id: 'p1', sku: 'CAF-500', name: 'Café en grano 500 g', category: 'Café', stock: 42, min: 10, price: 38000, cost: 21000 },
-  { id: 'p2', sku: 'CAF-250', name: 'Café molido 250 g', category: 'Café', stock: 31, min: 10, price: 22000, cost: 11500 },
-  { id: 'p3', sku: 'CAF-DES', name: 'Café descafeinado 250 g', category: 'Café', stock: 7, min: 6, price: 26000, cost: 14000 },
-  { id: 'p4', sku: 'ACC-TAZ', name: 'Taza de cerámica', category: 'Accesorios', stock: 18, min: 5, price: 29000, cost: 12000 },
-  { id: 'p5', sku: 'ACC-FIL', name: 'Filtros de papel x100', category: 'Accesorios', stock: 4, min: 8, price: 14000, cost: 6000 },
-  { id: 'p6', sku: 'BAR-PRE', name: 'Prensa francesa', category: 'Barismo', stock: 9, min: 3, price: 89000, cost: 48000 },
-  { id: 'p7', sku: 'BAR-MOL', name: 'Molino manual', category: 'Barismo', stock: 5, min: 2, price: 145000, cost: 82000 },
-  { id: 'p8', sku: 'BAR-V60', name: 'Gotero V60', category: 'Barismo', stock: 12, min: 4, price: 62000, cost: 30000 },
+type CategoryKey = keyof DemoText['seed']['categories']
+type ProductKey = keyof DemoText['seed']['products']
+type ExpenseKey = keyof DemoText['seed']['expenses']
+
+/** Names and categories come from the dictionary of the page language. */
+const PRODUCTS: (Omit<Product, 'name' | 'category' | 'id'> & { id: ProductKey; category: CategoryKey })[] = [
+  { id: 'p1', sku: 'CAF-500', category: 'coffee', stock: 42, min: 10, price: 38000, cost: 21000 },
+  { id: 'p2', sku: 'CAF-250', category: 'coffee', stock: 31, min: 10, price: 22000, cost: 11500 },
+  { id: 'p3', sku: 'CAF-DES', category: 'coffee', stock: 7, min: 6, price: 26000, cost: 14000 },
+  { id: 'p4', sku: 'ACC-TAZ', category: 'accessories', stock: 18, min: 5, price: 29000, cost: 12000 },
+  { id: 'p5', sku: 'ACC-FIL', category: 'accessories', stock: 4, min: 8, price: 14000, cost: 6000 },
+  { id: 'p6', sku: 'BAR-PRE', category: 'brewing', stock: 9, min: 3, price: 89000, cost: 48000 },
+  { id: 'p7', sku: 'BAR-MOL', category: 'brewing', stock: 5, min: 2, price: 145000, cost: 82000 },
+  { id: 'p8', sku: 'BAR-V60', category: 'brewing', stock: 12, min: 4, price: 62000, cost: 30000 },
 ]
 
-const CUSTOMERS: Omit<Customer, 'createdAt'>[] = [
-  { id: 'c1', name: 'María González', company: 'Café La Esquina', phone: '', stage: 'customer', notes: [] },
-  { id: 'c2', name: 'Carlos Rodríguez', company: 'Oficinas Andina', phone: '', stage: 'proposal', notes: [] },
+/** People keep their names in every language; only companies are translated. */
+const CUSTOMERS: (Omit<Customer, 'createdAt' | 'company'> & { company: keyof DemoText['seed']['companies'] | '' })[] = [
+  { id: 'c1', name: 'María González', company: 'c1', phone: '', stage: 'customer', notes: [] },
+  { id: 'c2', name: 'Carlos Rodríguez', company: 'c2', phone: '', stage: 'proposal', notes: [] },
   { id: 'c3', name: 'Laura Martínez', company: '', phone: '', stage: 'customer', notes: [] },
-  { id: 'c4', name: 'Andrés Gómez', company: 'Hotel Mirador', phone: '', stage: 'lead', notes: [] },
-  { id: 'c5', name: 'Sofía Herrera', company: 'Coworking Norte', phone: '', stage: 'lead', notes: [] },
+  { id: 'c4', name: 'Andrés Gómez', company: 'c4', phone: '', stage: 'lead', notes: [] },
+  { id: 'c5', name: 'Sofía Herrera', company: 'c5', phone: '', stage: 'lead', notes: [] },
   { id: 'c6', name: 'Julián Torres', company: '', phone: '', stage: 'inactive', notes: [] },
 ]
 
@@ -37,12 +45,13 @@ const SALES: [number, number, string, [string, number][], 'pos' | 'web'][] = [
   [0, 9, 'c3', [['p4', 2], ['p2', 1]], 'pos'],
 ]
 
-const EXPENSES: [number, string, string, number][] = [
-  [6, 'Arriendo del local (semana)', 'Local', 420000],
-  [5, 'Compra a tostador', 'Proveedores', 310000],
-  [3, 'Servicios públicos', 'Servicios', 95000],
-  [2, 'Publicidad en redes', 'Marketing', 60000],
-  [1, 'Nómina semanal', 'Personal', 280000],
+/** [daysAgo, expense key, amount] */
+const EXPENSES: [number, ExpenseKey, number][] = [
+  [6, 'rent', 420000],
+  [5, 'roaster', 310000],
+  [3, 'utilities', 95000],
+  [2, 'ads', 60000],
+  [1, 'payroll', 280000],
 ]
 
 function at(daysAgo: number, hour: number, now: Date): string {
@@ -63,10 +72,16 @@ export function invoiceNumber(n: number): string {
 }
 
 export function createSeed(now = new Date()): DemoState {
-  const products = PRODUCTS.map((product) => ({ ...product }))
+  const text = t()
+  const products: Product[] = PRODUCTS.map((product) => ({
+    ...product,
+    name: text.seed.products[product.id],
+    category: text.seed.categories[product.category],
+  }))
   const byId = new Map(products.map((product) => [product.id, product]))
   const customers: Customer[] = CUSTOMERS.map((customer, index) => ({
     ...customer,
+    company: customer.company ? text.seed.companies[customer.company] : '',
     createdAt: at(20 - index * 2, 10, now),
   }))
   const customerName = new Map(customers.map((customer) => [customer.id, customer.name]))
@@ -92,17 +107,17 @@ export function createSeed(now = new Date()): DemoState {
     ...invoices.map((invoice) => ({
       id: `l-${invoice.id}`,
       date: invoice.date,
-      concept: `Venta ${invoice.number}`,
-      category: invoice.channel === 'web' ? 'Ventas online' : 'Ventas tienda',
+      concept: fill(text.ledger.sale, { number: invoice.number }),
+      category: invoice.channel === 'web' ? text.ledger.salesOnline : text.ledger.salesStore,
       amount: invoice.total,
       type: 'income' as const,
       ref: invoice.number,
     })),
-    ...EXPENSES.map(([daysAgo, concept, category, amount], index) => ({
+    ...EXPENSES.map(([daysAgo, key, amount], index) => ({
       id: `e${index + 1}`,
       date: at(daysAgo, 8, now),
-      concept,
-      category,
+      concept: text.seed.expenses[key][0] ?? '',
+      category: text.seed.expenses[key][1] ?? '',
       amount,
       type: 'expense' as const,
       ref: '',
@@ -123,7 +138,7 @@ export function createSeed(now = new Date()): DemoState {
         id: 'a0',
         at: now.toISOString(),
         source: 'system',
-        text: 'Demo lista. Haz una venta para ver las automatizaciones en acción.',
+        text: text.log.ready,
       },
     ],
   }

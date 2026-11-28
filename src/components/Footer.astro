@@ -1,6 +1,10 @@
 ---
 import Logo from './Logo.astro'
-import { NAV, FOOTER, BRAND } from '@/data/site'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+import { ANCHOR, BRAND, NAV } from '@/data/site'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
 const year = new Date().getFullYear()
 ---
 
@@ -8,15 +12,15 @@ const year = new Date().getFullYear()
   <div class="wrap grid">
     <div>
       <Logo />
-      <p class="t-small muted slogan">{FOOTER.slogan}</p>
+      <p class="t-small muted slogan">{t.footer.slogan}</p>
     </div>
-    <nav aria-label="Pie de página">
+    <nav aria-label={t.ui.footerNav}>
       <ul>
         {
-          NAV.map((item) => (
+          NAV.map((key) => (
             <li>
-              <a href={item.href} class="t-small">
-                {item.label}
+              <a href={`#${ANCHOR[key]}`} class="t-small">
+                {t.nav[key]}
               </a>
             </li>
           ))
@@ -25,7 +29,7 @@ const year = new Date().getFullYear()
     </nav>
   </div>
   <div class="wrap legal">
-    <p class="t-label muted">© {year} {BRAND.name}. {FOOTER.rights}</p>
+    <p class="t-label muted">© {year} {BRAND.name}. {t.footer.rights}</p>
   </div>
 </footer>
 

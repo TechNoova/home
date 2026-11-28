@@ -2,12 +2,13 @@ import type { ComponentType } from 'preact'
 import { useEffect, useState } from 'preact/hooks'
 import { DEMO } from '@/constants'
 import type { DemoId } from '@/data/site'
+import type { Lang } from '@/i18n/locales'
 import './styles/shell.css'
 import './styles/data.css'
 import './styles/controls.css'
 import './styles/modules.css'
 import './styles/chat.css'
-import { hydrate, openOrders, resetDemo } from './store'
+import { hydrate, openOrders, resetDemo, seedState } from './store'
 import { Accounting } from './views/Accounting'
 import { Assistant } from './views/Assistant'
 import { Automation } from './views/Automation'
@@ -15,22 +16,22 @@ import { Crm } from './views/Crm'
 import { Panel } from './views/Panel'
 import { Pos } from './views/Pos'
 import { Shop } from './views/Shop'
+import { fill, setDemoText, t } from './text/runtime'
+import type { DemoText } from './text/es'
 
 interface Tab {
   id: DemoId
-  label: string
-  path: string
   View: ComponentType
 }
 
 const TABS: readonly Tab[] = [
-  { id: 'panel', label: 'Panel', path: 'panel', View: Panel },
-  { id: 'pos', label: 'Ventas e inventario', path: 'pos', View: Pos },
-  { id: 'shop', label: 'Tienda online', path: 'tienda', View: Shop },
-  { id: 'crm', label: 'CRM', path: 'crm', View: Crm },
-  { id: 'accounting', label: 'Contabilidad', path: 'contabilidad', View: Accounting },
-  { id: 'automation', label: 'Automatizaciones', path: 'automatizaciones', View: Automation },
-  { id: 'assistant', label: 'Asistente IA', path: 'asistente', View: Assistant },
+  { id: 'panel', View: Panel },
+  { id: 'pos', View: Pos },
+  { id: 'shop', View: Shop },
+  { id: 'crm', View: Crm },
+  { id: 'accounting', View: Accounting },
+  { id: 'automation', View: Automation },
+  { id: 'assistant', View: Assistant },
 ]
 
 function tabFromHash(): DemoId | null {
@@ -43,17 +44,18 @@ function tabFromHash(): DemoId | null {
 /** Two-step reset inside the page: no native browser dialogs. */
 function ResetButton() {
   const [asking, setAsking] = useState(false)
+  const text = t().app
 
   if (!asking) {
     return (
       <button type="button" class="d-btn quiet" onClick={() => setAsking(true)}>
-        Restablecer datos
+        {text.reset}
       </button>
     )
   }
   return (
-    <span class="d-confirm" role="group" aria-label="Confirmar restablecer">
-      <span class="d-sub">¿Volver a los datos iniciales?</span>
+    <span class="d-confirm" role="group" aria-label={text.resetConfirm}>
+      <span class="d-sub">{text.resetQuestion}</span>
       <button
         type="button"
         class="d-btn small primary"
@@ -62,16 +64,24 @@ function ResetButton() {
           setAsking(false)
         }}
       >
-        Sí
+        {text.yes}
       </button>
       <button type="button" class="d-btn small" autoFocus onClick={() => setAsking(false)}>
-        No
+        {text.no}
       </button>
     </span>
   )
 }
 
-export default function DemoApp() {
+interface Props {
+  /** Only the page language's dictionary is sent to the browser. */
+  text: DemoText
+  lang: Lang
+}
+
+export default function DemoApp({ text, lang }: Props) {
+  setDemoText(text, lang)
+  seedState()
   const [active, setActive] = useState<DemoId>('panel')
 
   useEffect(() => {
@@ -108,12 +118,12 @@ export default function DemoApp() {
     <div class="d-app">
       <div class="d-chrome">
         <div class="d-url" aria-hidden="true">
-          app.technoova.es/<b>{current.path}</b>
+          app.technoova.es/<b>{text.app.paths[current.id]}</b>
         </div>
         <ResetButton />
       </div>
       <div class="d-shell">
-        <div class="d-tabs" role="tablist" aria-label="Módulos de la demo" aria-orientation="vertical" onKeyDown={onKeyDown}>
+        <div class="d-tabs" data-lenis-prevent role="tablist" aria-label={text.app.modules} aria-orientation="vertical" onKeyDown={onKeyDown}>
           {TABS.map((tab) => {
             const count = tab.id === 'automation' ? openOrders.value.length : 0
             return (
@@ -128,9 +138,9 @@ export default function DemoApp() {
                 tabIndex={tab.id === active ? 0 : -1}
                 onClick={() => setActive(tab.id)}
               >
-                {tab.label}
+                {text.app.tabs[tab.id]}
                 {count > 0 && (
-                  <span class="d-tab-count" aria-label={`${count} pendientes`}>
+                  <span class="d-tab-count" aria-label={fill(text.app.pending, { count })}>
                     {count}
                   </span>
                 )}

@@ -1,132 +1,104 @@
-import { BRAND, SERVICES } from '@/data/site'
+import { BRAND } from '@/data/site'
 import { formatMoney, isSameDay, normalize } from './format'
+import { fill, t } from './text/runtime'
+import type { DemoText } from './text/es'
 import type { DemoState, Product } from './types'
 
 /**
- * Local intent matcher that answers with the demo's live data.
+ * Local intent matcher that answers with the demo's live data, in the page language.
  * In production this is a language model with access to the same data;
  * here it runs in the browser so the demo works with no server.
  */
 
-interface Intent {
-  keywords: readonly string[]
-  answer: (state: DemoState, text: string) => string
-}
-
-export const SUGGESTIONS = [
-  '¿Cuánto vendimos hoy?',
-  '¿Qué productos están por agotarse?',
-  '¿Cuál es el más vendido?',
-  '¿Cómo vamos este mes?',
-  'Precio del molino manual',
-  '¿Qué servicios ofrecen?',
-] as const
-
-export const GREETING =
-  'Hola, soy el asistente de la tienda. Consulto en tiempo real el inventario, las ventas, el CRM y la contabilidad. ¿Qué quieres saber?'
+type IntentKey = Exclude<keyof DemoText['assistant']['keywords'], 'price'>
+type Answer = (state: DemoState, text: DemoText) => string
 
 const list = (items: string[]): string => items.map((item) => `• ${item}`).join('\n')
+const sum = (values: number[]): number => values.reduce((total, value) => total + value, 0)
 
-function findProduct(state: DemoState, text: string): Product | undefined {
-  const words = normalize(text)
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word.length > 3)
+const ANSWERS: Record<IntentKey, Answer> = {
+  today: (state, text) => {
+    const today = state.invoices.filter((invoice) => isSameDay(invoice.date, new Date()))
+    if (today.length === 0) return text.assistant.answers.noSalesToday
+    const total = sum(today.map((invoice) => invoice.total))
+    return fill(text.assistant.answers.salesToday, { total: formatMoney(total), count: today.length })
+  },
+  lowStock: (state, text) => {
+    const answers = text.assistant.answers
+    const low = state.products.filter((product) => product.stock <= product.min)
+    if (low.length === 0) return answers.allStocked
+    const orders = state.orders.filter((order) => order.status === 'open').length
+    const lines = low.map((product) => fill(answers.lowStockLine, { name: product.name, stock: product.stock, min: product.min }))
+    const tail = orders ? `\n${fill(answers.openOrders, { count: orders })}` : ''
+    return `${fill(answers.lowStock, { count: low.length })}\n${list(lines)}${tail}`
+  },
+  top: (state, text) => {
+    const units = new Map<string, number>()
+    for (const invoice of state.invoices) {
+      for (const line of invoice.lines) units.set(line.name, (units.get(line.name) ?? 0) + line.qty)
+    }
+    const ranking = [...units.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3)
+    if (ranking.length === 0) return text.assistant.answers.noSales
+    const lines = ranking.map(([name, qty]) => fill(text.assistant.answers.topLine, { name, qty }))
+    return `${text.assistant.answers.top}\n${list(lines)}`
+  },
+  balance: (state, text) => {
+    const income = sum(state.ledger.filter((entry) => entry.type === 'income').map((entry) => entry.amount))
+    const expense = sum(state.ledger.filter((entry) => entry.type === 'expense').map((entry) => entry.amount))
+    const weekAgo = new Date()
+    weekAgo.setDate(weekAgo.getDate() - 7)
+    const week = sum(state.invoices.filter((invoice) => new Date(invoice.date) >= weekAgo).map((invoice) => invoice.total))
+    return fill(text.assistant.answers.balance, {
+      income: formatMoney(income),
+      expense: formatMoney(expense),
+      result: formatMoney(income - expense),
+      week: formatMoney(week),
+    })
+  },
+  crm: (state, text) => {
+    const count = (stage: string) => state.customers.filter((customer) => customer.stage === stage).length
+    return fill(text.assistant.answers.crm, {
+      total: state.customers.length,
+      lead: count('lead'),
+      proposal: count('proposal'),
+      customer: count('customer'),
+      inactive: count('inactive'),
+    })
+  },
+  services: (_state, text) =>
+    `${fill(text.assistant.answers.services, { brand: BRAND.name })}\n${list(text.assistant.answers.servicesList)}`,
+  hours: (_state, text) => text.assistant.answers.hours,
+  hello: (_state, text) => fill(text.assistant.answers.hello, { example: text.assistant.suggestions[1] ?? '' }),
+}
+
+const INTENTS = Object.keys(ANSWERS) as IntentKey[]
+
+function findProduct(state: DemoState, query: string): Product | undefined {
+  // Chinese has no spaces between words, so it also matches on whole product names.
+  const words = query.split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 3)
   let best: { product: Product; score: number } | undefined
   for (const product of state.products) {
     const name = normalize(product.name)
-    const score = words.filter((word) => name.includes(word)).length
+    const score = query.includes(name) ? 10 : words.filter((word) => name.includes(word)).length
     if (score > 0 && (!best || score > best.score)) best = { product, score }
   }
   return best?.product
 }
 
-function salesBetween(state: DemoState, from: Date): number {
-  return state.invoices.filter((invoice) => new Date(invoice.date) >= from).reduce((sum, i) => sum + i.total, 0)
+function matches(query: string, keywords: readonly string[]): boolean {
+  return keywords.some((keyword) => query.includes(normalize(keyword)))
 }
 
-const INTENTS: readonly Intent[] = [
-  {
-    keywords: ['hoy', 'vendimos', 'ventas del dia'],
-    answer: (state) => {
-      const today = state.invoices.filter((invoice) => isSameDay(invoice.date, new Date()))
-      const total = today.reduce((sum, invoice) => sum + invoice.total, 0)
-      if (today.length === 0) return 'Hoy todavía no hay ventas. Prueba a vender algo en el punto de venta o en la tienda.'
-      return `Hoy llevamos ${formatMoney(total)} en ${today.length} ${today.length === 1 ? 'factura' : 'facturas'}.`
-    },
-  },
-  {
-    keywords: ['agot', 'stock bajo', 'quedan pocos', 'reponer', 'falta'],
-    answer: (state) => {
-      const low = state.products.filter((product) => product.stock <= product.min)
-      if (low.length === 0) return 'Todo el inventario está por encima de su mínimo.'
-      const orders = state.orders.filter((order) => order.status === 'open').length
-      return `Hay ${low.length} por debajo del mínimo:\n${list(
-        low.map((product) => `${product.name}: ${product.stock} (mínimo ${product.min})`),
-      )}${orders ? `\nYa hay ${orders} ${orders === 1 ? 'orden de compra abierta' : 'órdenes de compra abiertas'}.` : ''}`
-    },
-  },
-  {
-    keywords: ['mas vendido', 'top', 'mejor producto', 'estrella'],
-    answer: (state) => {
-      const units = new Map<string, number>()
-      for (const invoice of state.invoices) {
-        for (const line of invoice.lines) units.set(line.name, (units.get(line.name) ?? 0) + line.qty)
-      }
-      const ranking = [...units.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3)
-      if (ranking.length === 0) return 'Aún no hay ventas para comparar.'
-      return `Los más vendidos:\n${list(ranking.map(([name, qty]) => `${name}: ${qty} uds.`))}`
-    },
-  },
-  {
-    keywords: ['mes', 'semana', 'como vamos', 'balance', 'beneficio', 'ganancia', 'gastos', 'resultado'],
-    answer: (state) => {
-      const income = state.ledger.filter((e) => e.type === 'income').reduce((sum, e) => sum + e.amount, 0)
-      const expense = state.ledger.filter((e) => e.type === 'expense').reduce((sum, e) => sum + e.amount, 0)
-      const weekAgo = new Date()
-      weekAgo.setDate(weekAgo.getDate() - 7)
-      const result = income - expense
-      return `En contabilidad: ingresos ${formatMoney(income)}, gastos ${formatMoney(expense)}. Resultado ${
-        result >= 0 ? 'positivo' : 'negativo'
-      } de ${formatMoney(Math.abs(result))}. Ventas de los últimos 7 días: ${formatMoney(salesBetween(state, weekAgo))}.`
-    },
-  },
-  {
-    keywords: ['cliente', 'crm', 'lead', 'propuesta', 'embudo'],
-    answer: (state) => {
-      const count = (stage: string) => state.customers.filter((customer) => customer.stage === stage).length
-      return `En el CRM hay ${state.customers.length} contactos: ${count('lead')} nuevos, ${count(
-        'proposal',
-      )} con propuesta, ${count('customer')} clientes y ${count('inactive')} inactivos.`
-    },
-  },
-  {
-    keywords: ['servicio', 'que hacen', 'ofrecen', 'technova'],
-    answer: () => `${BRAND.name} ofrece:\n${list(SERVICES.map((service) => service.title))}`,
-  },
-  {
-    keywords: ['horario', 'abren', 'cierran', 'hora'],
-    answer: () => 'La tienda abre de lunes a sábado, de 8:00 a 19:00. La tienda online está abierta siempre.',
-  },
-  {
-    keywords: ['hola', 'buenas', 'saludos', 'ayuda'],
-    answer: () => `Hola. Pregúntame por ventas, stock, productos, clientes o cuentas. Por ejemplo: «${SUGGESTIONS[1]}».`,
-  },
-]
+export function reply(state: DemoState, input: string): string {
+  const text = t()
+  const query = normalize(input)
+  if (!query) return text.assistant.greeting
 
-export function reply(state: DemoState, text: string): string {
-  const query = normalize(text)
-  if (!query) return GREETING
-
-  const asksPrice = /precio|cuesta|vale|cuanto (es|sale)|stock de|quedan de|hay de/.test(query)
-  const product = findProduct(state, text)
-  if (product && (asksPrice || !INTENTS.some((intent) => intent.keywords.some((k) => query.includes(k))))) {
-    return `${product.name}: ${formatMoney(product.price)} + IVA. Quedan ${product.stock} en stock${
-      product.stock <= product.min ? ', por debajo del mínimo' : ''
-    }.`
+  const intent = INTENTS.find((key) => matches(query, text.assistant.keywords[key]))
+  const product = findProduct(state, query)
+  if (product && (matches(query, text.assistant.keywords.price) || !intent)) {
+    const template = product.stock <= product.min ? text.assistant.answers.priceLow : text.assistant.answers.price
+    return fill(template, { name: product.name, price: formatMoney(product.price), stock: product.stock })
   }
-
-  const intent = INTENTS.find((candidate) => candidate.keywords.some((keyword) => query.includes(keyword)))
-  if (intent) return intent.answer(state, text)
-
-  return 'No tengo esa información todavía. Puedo responder sobre ventas, stock, precios de productos, clientes y cuentas.'
+  return intent ? ANSWERS[intent](state, text) : text.assistant.answers.unknown
 }

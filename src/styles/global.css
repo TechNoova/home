@@ -67,6 +67,24 @@
   }
 }
 
+/* Chinese: system CJK fonts after Inter, and no negative tracking on CJK glyphs. */
+:root:lang(zh) {
+  --font-sans: 'Inter Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+:lang(zh) .t-display,
+:lang(zh) .t-title,
+:lang(zh) .t-lead,
+:lang(zh) .t-item {
+  letter-spacing: 0;
+}
+:lang(zh) .t-display {
+  line-height: 1.15;
+}
+/* Width caps in `ch` are tuned for Latin words; Chinese lines may use the full column. */
+:root:lang(zh) .t-display {
+  max-width: none;
+}
+
 /* Reset */
 *,
 *::before,
@@ -142,6 +160,21 @@ p {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Lenis smooth scroll (recommended base styles). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+html.lenis {
+  scroll-behavior: auto;
 }
 
 /* Motion pre-hide: only while html.motion is set (see Base.astro and scripts/motion). */

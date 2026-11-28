@@ -4,12 +4,14 @@ import { addProduct, adjustStock, categories, removeProduct, state } from '../..
 import type { Product } from '../../types'
 import { inputValue } from '../../ui/input'
 import { Stepper } from '../../ui/Stepper'
+import { fill, t } from '../../text/runtime'
 
 /** Inventory: add products, adjust stock and see what is running low. */
 export function Stock() {
   const { products } = state.value
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
+  const text = t()
 
   const visible = products.filter(
     (product) => normalize(product.name).includes(normalize(query)) && (!category || product.category === category),
@@ -22,13 +24,13 @@ export function Stock() {
         <input
           class="d-input"
           type="search"
-          placeholder="Buscar"
-          aria-label="Buscar en inventario"
+          placeholder={text.common.search}
+          aria-label={text.stock.searchLabel}
           value={query}
           onInput={(event) => setQuery(inputValue(event))}
         />
-        <select class="d-input" aria-label="Categoría" value={category} onChange={(event) => setCategory(inputValue(event))}>
-          <option value="">Todas las categorías</option>
+        <select class="d-input" aria-label={text.common.category} value={category} onChange={(event) => setCategory(inputValue(event))}>
+          <option value="">{text.common.allCategories}</option>
           {categories.value.map((item) => (
             <option key={item} value={item}>
               {item}
@@ -37,17 +39,17 @@ export function Stock() {
         </select>
       </div>
 
-      <div class="d-table-wrap">
+      <div class="d-table-wrap" data-lenis-prevent>
         <table class="d-table">
           <thead>
             <tr>
-              <th>Producto</th>
-              <th class="d-hide-sm">Categoría</th>
-              <th>Stock</th>
-              <th class="d-num d-hide-sm">Precio</th>
-              <th>Estado</th>
+              <th>{text.common.product}</th>
+              <th class="d-hide-sm">{text.common.category}</th>
+              <th>{text.stock.stock}</th>
+              <th class="d-num d-hide-sm">{text.stock.price}</th>
+              <th>{text.stock.state}</th>
               <th>
-                <span class="sr-only">Acciones</span>
+                <span class="sr-only">{text.common.actions}</span>
               </th>
             </tr>
           </thead>
@@ -57,13 +59,14 @@ export function Stock() {
             ))}
           </tbody>
         </table>
-        {visible.length === 0 && <p class="d-empty">No hay productos con ese filtro.</p>}
+        {visible.length === 0 && <p class="d-empty">{text.stock.empty}</p>}
       </div>
     </>
   )
 }
 
 function StockRow({ product }: { product: Product }) {
+  const text = t()
   return (
     <tr>
       <td>
@@ -80,7 +83,7 @@ function StockRow({ product }: { product: Product }) {
       </td>
       <td class="d-num">
         <button type="button" class="d-btn quiet" onClick={() => removeProduct(product.id)}>
-          Eliminar<span class="sr-only"> {product.name}</span>
+          {text.common.remove}<span class="sr-only"> {product.name}</span>
         </button>
       </td>
     </tr>
@@ -88,9 +91,10 @@ function StockRow({ product }: { product: Product }) {
 }
 
 function StockBadge({ product }: { product: Product }) {
-  if (product.stock === 0) return <span class="d-badge bad">Agotado</span>
-  if (product.stock <= product.min) return <span class="d-badge warn">Bajo (mín. {product.min})</span>
-  return <span class="d-badge ok">OK</span>
+  const text = t()
+  if (product.stock === 0) return <span class="d-badge bad">{text.pos.soldOut}</span>
+  if (product.stock <= product.min) return <span class="d-badge warn">{fill(text.stock.low, { min: product.min })}</span>
+  return <span class="d-badge ok">{text.stock.ok}</span>
 }
 
 const EMPTY_PRODUCT = { name: '', category: '', stock: '10', min: '3', price: '' }
@@ -98,6 +102,7 @@ const EMPTY_PRODUCT = { name: '', category: '', stock: '10', min: '3', price: ''
 function ProductForm() {
   const [form, setForm] = useState(EMPTY_PRODUCT)
   const [error, setError] = useState('')
+  const text = t()
 
   const field = (key: keyof typeof EMPTY_PRODUCT) => ({
     value: form[key],
@@ -123,14 +128,14 @@ function ProductForm() {
   }
 
   return (
-    <form class="d-form" onSubmit={submit} aria-label="Nuevo producto">
+    <form class="d-form" onSubmit={submit} aria-label={text.stock.newProduct}>
       <label class="d-field wide">
-        <span>Nuevo producto</span>
-        <input class="d-input" placeholder="Nombre" {...field('name')} />
+        <span>{text.stock.newProduct}</span>
+        <input class="d-input" placeholder={text.stock.name} {...field('name')} />
       </label>
       <label class="d-field">
-        <span>Categoría</span>
-        <input class="d-input" list="d-categories" placeholder="General" {...field('category')} />
+        <span>{text.common.category}</span>
+        <input class="d-input" list="d-categories" placeholder={text.ledger.general} {...field('category')} />
         <datalist id="d-categories">
           {categories.value.map((item) => (
             <option key={item} value={item} />
@@ -138,19 +143,19 @@ function ProductForm() {
         </datalist>
       </label>
       <label class="d-field">
-        <span>Precio</span>
+        <span>{text.stock.price}</span>
         <input class="d-input" type="number" min="1" inputMode="numeric" placeholder="25000" {...field('price')} />
       </label>
       <label class="d-field">
-        <span>Stock</span>
+        <span>{text.stock.stock}</span>
         <input class="d-input" type="number" min="0" inputMode="numeric" {...field('stock')} />
       </label>
       <label class="d-field">
-        <span>Mínimo</span>
+        <span>{text.stock.min}</span>
         <input class="d-input" type="number" min="0" inputMode="numeric" {...field('min')} />
       </label>
       <button type="submit" class="d-btn primary">
-        Añadir
+        {text.common.add}
       </button>
       {error && (
         <p class="d-error" role="alert">

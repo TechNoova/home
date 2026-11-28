@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { MOTION, MOTION_HOOK } from '@/constants'
+import { splitPieces, splitUnit } from './split'
 
 /** Opening of the page: the title rises word by word, then the rest follows. */
 export function heroIntro(): void {
@@ -9,13 +10,13 @@ export function heroIntro(): void {
   if (!title) return
 
   SplitText.create(title, {
-    type: 'words,lines',
+    type: `${splitUnit()},lines`,
     mask: 'lines',
     autoSplit: true,
     onSplit: (split) =>
       gsap
         .timeline({ defaults: { ease: MOTION.ease } })
-        .from(split.words, { yPercent: 110, duration: MOTION.duration * 1.2, stagger: MOTION.stagger })
+        .from(splitPieces(split), { yPercent: 110, duration: MOTION.duration * 1.2, stagger: MOTION.stagger })
         .from(
           followers,
           { autoAlpha: 0, y: MOTION.rise, duration: MOTION.duration, stagger: MOTION.stagger * 2 },

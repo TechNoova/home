@@ -1,33 +1,40 @@
 ---
 import SectionHead from './SectionHead.astro'
 import Field from './Field.astro'
-import { SERVICES, SERVICES_INTRO } from '@/data/site'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+import { ANCHOR, SERVICES } from '@/data/site'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
 ---
 
-<section id="servicios" class="section alive" aria-labelledby="services-title">
+<section id={ANCHOR.services} class="section alive" aria-labelledby="services-title">
   <Field variant="corner-right" />
   <div class="wrap">
-    <SectionHead id="services-title" {...SERVICES_INTRO} />
+    <SectionHead id="services-title" {...t.servicesIntro} />
     <ol class="list">
       {
-        SERVICES.map((service, index) => (
-          <li class="row" data-reveal>
+        SERVICES.map((service, index) => {
+          const copy = t.services[service.id]
+          return (
+          <li class="row" data-reveal data-skew>
             <span class="t-label muted num">{String(index + 1).padStart(2, '0')}</span>
-            <h3 class="t-item">{service.title}</h3>
+            <h3 class="t-item">{copy.title}</h3>
             <div class="body">
-              <p class="muted">{service.summary}</p>
-              <ul class="tags" aria-label="Incluye">
-                {service.includes.map((item) => (
+              <p class="muted">{copy.summary}</p>
+              <ul class="tags" aria-label={t.ui.includes}>
+                {copy.includes.map((item) => (
                   <li class="t-label">{item}</li>
                 ))}
               </ul>
             </div>
             <a href={`#demo-${service.demo}`} class="t-small demo-link" data-magnet>
-              Ver demo <span class="arrow" aria-hidden="true">→</span>
-              <span class="sr-only">de {service.title}</span>
+              {t.ui.seeDemo} <span class="arrow" aria-hidden="true">→</span>
+              <span class="sr-only">{t.ui.demoOf} {copy.title}</span>
             </a>
           </li>
-        ))
+          )
+        })
       }
     </ol>
   </div>

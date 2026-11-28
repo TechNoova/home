@@ -1,19 +1,20 @@
 import { DEMO } from '@/constants'
 
-const money = new Intl.NumberFormat(DEMO.locale, {
-  style: 'currency',
-  currency: DEMO.currency,
-  maximumFractionDigits: 0,
-})
+/** Number and date formatting for the demos, in the language of the page. */
 
-const compact = new Intl.NumberFormat(DEMO.locale, {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-})
+let money = new Intl.NumberFormat(DEMO.intlFallback, { style: 'currency', currency: DEMO.currency, maximumFractionDigits: 0 })
+let compact = new Intl.NumberFormat(DEMO.intlFallback, { notation: 'compact', maximumFractionDigits: 1 })
+let shortDate = new Intl.DateTimeFormat(DEMO.intlFallback, { day: '2-digit', month: 'short' })
+let time = new Intl.DateTimeFormat(DEMO.intlFallback, { hour: '2-digit', minute: '2-digit' })
+let weekday = new Intl.DateTimeFormat(DEMO.intlFallback, { weekday: 'short' })
 
-const shortDate = new Intl.DateTimeFormat(DEMO.locale, { day: '2-digit', month: 'short' })
-const time = new Intl.DateTimeFormat(DEMO.locale, { hour: '2-digit', minute: '2-digit' })
-const weekday = new Intl.DateTimeFormat(DEMO.locale, { weekday: 'short' })
+export function setFormatLocale(locale: string): void {
+  money = new Intl.NumberFormat(locale, { style: 'currency', currency: DEMO.currency, maximumFractionDigits: 0 })
+  compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 })
+  shortDate = new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short' })
+  time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' })
+  weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+}
 
 export const formatMoney = (value: number): string => money.format(value)
 export const formatCompact = (value: number): string => `$${compact.format(value)}`

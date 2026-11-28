@@ -12,6 +12,7 @@
  */
 
 import { FIELD } from '@/constants'
+import { scrollEnergy } from './motion/energy'
 
 interface Pulse {
   x: number
@@ -66,6 +67,9 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
     ctx.fillStyle = color
     const still = reducedMotion.matches
     const t = clock
+    // Scrolling makes the field brighter and leans the dots the way the page moves.
+    const energy = still ? 0 : scrollEnergy.level
+    const lean = energy * scrollEnergy.direction * FIELD.energyLean
     const cols = Math.ceil(width / FIELD.spacing) + 1
     const rows = Math.ceil(height / FIELD.spacing) + 1
 
@@ -80,7 +84,8 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
 
         const wave = still ? 0.5 : 0.5 + 0.5 * Math.sin(col * 0.35 + row * 0.22 - t * 0.9)
         let radius = FIELD.baseRadius + wave * 0.6
-        let alpha = FIELD.baseAlpha + wave * 0.16
+        let alpha = FIELD.baseAlpha + wave * 0.16 + energy * FIELD.energyGlow
+        y -= lean * wave
 
         for (const pulse of pulses) {
           const age = t - pulse.born
@@ -125,7 +130,7 @@ export function mountField(canvas: HTMLCanvasElement): () => void {
     // Advance only while playing, so a paused field resumes where it left off.
     const delta = lastTime ? Math.min((time - lastTime) / 1000, FIELD.maxFrameDelta) : 0
     lastTime = time
-    clock += delta
+    clock += delta * (1 + scrollEnergy.level * FIELD.energySpeed)
     if (clock >= nextPulse) scheduleAutoPulse()
     draw()
     frame = requestAnimationFrame(loop)

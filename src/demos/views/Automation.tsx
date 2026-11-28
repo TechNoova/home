@@ -1,11 +1,13 @@
 import { formatDate, formatMoney, formatTime } from '../format'
-import { RULE_LABELS, lowStock, receiveOrder, requestReorder, state, toggleRule } from '../store'
+import { lowStock, receiveOrder, requestReorder, state, toggleRule } from '../store'
 import type { RuleId } from '../types'
+import { fill, t } from '../text/runtime'
 
-const RULES = Object.keys(RULE_LABELS) as RuleId[]
+const RULES: RuleId[] = ['ledger', 'crm', 'reorder']
 
 export function Automation() {
   const { rules, orders, activity } = state.value
+  const text = t()
   const pending = lowStock.value.filter(
     (product) => !orders.some((order) => order.productId === product.id && order.status === 'open'),
   )
@@ -13,17 +15,17 @@ export function Automation() {
   return (
     <>
       <div class="d-head">
-        <h3>Automatizaciones</h3>
-        <p>Apaga una regla y haz una venta: verás la diferencia.</p>
+        <h3>{text.automation.title}</h3>
+        <p>{text.automation.subtitle}</p>
       </div>
 
       <div class="d-cols">
         <div>
           <div class="d-block">
-            <span class="d-label">Reglas</span>
+            <span class="d-label">{text.automation.rules}</span>
             <div style={{ borderTop: '1px solid var(--line)' }}>
               {RULES.map((id) => {
-                const rule = RULE_LABELS[id]
+                const rule = text.automation.rule[id]
                 return (
                   <div key={id} class="d-rule">
                     <div>
@@ -47,9 +49,9 @@ export function Automation() {
           </div>
 
           <div class="d-block">
-            <span class="d-label">Órdenes de compra</span>
+            <span class="d-label">{text.automation.orders}</span>
             {orders.length === 0 && pending.length === 0 ? (
-              <p class="d-empty">No hay órdenes. Vende hasta bajar un producto de su mínimo.</p>
+              <p class="d-empty">{text.automation.noOrders}</p>
             ) : (
               <ul class="d-list">
                 {pending.map((product) => (
@@ -57,11 +59,11 @@ export function Automation() {
                     <span>
                       {product.name}
                       <span class="d-sub">
-                        Stock {product.stock}, mínimo {product.min}. Sin orden.
+                        {fill(text.automation.belowMin, { stock: product.stock, min: product.min })}
                       </span>
                     </span>
                     <button type="button" class="d-btn small" onClick={() => requestReorder(product.id)}>
-                      Generar orden
+                      {text.automation.createOrder}
                     </button>
                   </li>
                 ))}
@@ -75,10 +77,10 @@ export function Automation() {
                     </span>
                     {order.status === 'open' ? (
                       <button type="button" class="d-btn small primary" onClick={() => receiveOrder(order.id)}>
-                        Recibir
+                        {text.automation.receive}
                       </button>
                     ) : (
-                      <span class="d-badge ok">Recibida</span>
+                      <span class="d-badge ok">{text.automation.received}</span>
                     )}
                   </li>
                 ))}
@@ -88,13 +90,13 @@ export function Automation() {
         </div>
 
         <div class="d-block">
-          <span class="d-label">Registro de actividad</span>
-          <ul class="d-log" aria-live="polite">
+          <span class="d-label">{text.automation.log}</span>
+          <ul class="d-log" data-lenis-prevent aria-live="polite">
             {activity.map((item) => (
               <li key={item.id}>
                 <time dateTime={item.at}>{formatTime(item.at)}</time>
                 <span>
-                  {item.source !== 'system' && <span class="d-badge info" style={{ marginRight: '0.375rem' }}>auto</span>}
+                  {item.source !== 'system' && <span class="d-badge info" style={{ marginRight: '0.375rem' }}>{text.common.auto}</span>}
                   {item.text}
                 </span>
               </li>

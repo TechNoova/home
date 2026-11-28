@@ -1,0 +1,25 @@
+---
+/** The whole landing, shared by every language route. */
+import Base from '@/layouts/Base.astro'
+import Header from './Header.astro'
+import Hero from './Hero.astro'
+import Marquee from './Marquee.astro'
+import Services from './Services.astro'
+import Demos from './Demos.astro'
+import Process from './Process.astro'
+import Contact from './Contact.astro'
+import Footer from './Footer.astro'
+---
+
+<Base>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Services />
+    <Demos />
+    <Process />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

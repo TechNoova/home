@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css'
-import { BRAND } from '@/data/site'
+import { landingText } from '@/i18n/landing'
+import { LOCALE_META, LOCALES, homePath, toLang } from '@/i18n/locales'
 import { MOTION } from '@/constants'
 
 interface Props {
@@ -8,12 +9,14 @@ interface Props {
   description?: string
 }
 
-const { title = `${BRAND.name} — ${BRAND.tagline}`, description = BRAND.description } = Astro.props
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
+const { title = t.meta.title, description = t.meta.description } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={LOCALE_META[lang].html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,6 +29,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={LOCALE_META[lang].og} />
+    {LOCALES.map((code) => <link rel="alternate" hreflang={LOCALE_META[code].html} href={new URL(homePath(code), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <script is:inline define:vars={{ readyClass: MOTION.readyClass, failSafeMs: MOTION.failSafeMs }}>
       // Pre-hide what GSAP will reveal, so the first paint does not flash.
       // If motion never starts (script blocked, error), show everything anyway.
@@ -37,7 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Saltar al contenido</a>
+    <a class="skip" href="#main">{t.ui.skip}</a>
     <slot />
     <script>
       import { mountAllFields } from '@/scripts/field'

@@ -3,13 +3,9 @@ import { formatDate, formatMoney, initials, normalize } from '../format'
 import { addCustomer, addNote, setStage, state } from '../store'
 import { inputValue } from '../ui/input'
 import type { Customer, Stage } from '../types'
+import { fill, t } from '../text/runtime'
 
-const STAGES: { id: Stage; label: string }[] = [
-  { id: 'lead', label: 'Nuevo' },
-  { id: 'proposal', label: 'Propuesta' },
-  { id: 'customer', label: 'Cliente' },
-  { id: 'inactive', label: 'Inactivo' },
-]
+const STAGES: Stage[] = ['lead', 'proposal', 'customer', 'inactive']
 
 const EMPTY = { name: '', company: '', phone: '', stage: 'lead' as Stage }
 
@@ -19,6 +15,7 @@ export function Crm() {
   const [selected, setSelected] = useState<string | null>(null)
   const [form, setForm] = useState(EMPTY)
   const [error, setError] = useState('')
+  const text = t().crm
 
   const visible = customers.filter((customer) =>
     normalize(`${customer.name} ${customer.company}`).includes(normalize(query)),
@@ -40,21 +37,21 @@ export function Crm() {
   return (
     <>
       <div class="d-head">
-        <h3>CRM · embudo de ventas</h3>
-        <p>{customers.length} contactos</p>
+        <h3>{text.title}</h3>
+        <p>{fill(text.contacts, { count: customers.length })}</p>
       </div>
 
-      <form class="d-form" onSubmit={submit} aria-label="Nuevo contacto">
+      <form class="d-form" onSubmit={submit} aria-label={text.newContact}>
         <label class="d-field">
-          <span>Nombre</span>
+          <span>{text.name}</span>
           <input class="d-input" value={form.name} onInput={(e) => setForm({ ...form, name: inputValue(e) })} />
         </label>
         <label class="d-field">
-          <span>Empresa</span>
+          <span>{text.company}</span>
           <input class="d-input" value={form.company} onInput={(e) => setForm({ ...form, company: inputValue(e) })} />
         </label>
         <label class="d-field">
-          <span>Teléfono</span>
+          <span>{text.phone}</span>
           <input
             class="d-input"
             type="tel"
@@ -64,17 +61,17 @@ export function Crm() {
           />
         </label>
         <label class="d-field">
-          <span>Etapa</span>
+          <span>{text.stage}</span>
           <select class="d-input" value={form.stage} onChange={(e) => setForm({ ...form, stage: inputValue(e) as Stage })}>
             {STAGES.map((stage) => (
-              <option key={stage.id} value={stage.id}>
-                {stage.label}
+              <option key={stage} value={stage}>
+                {text.stages[stage]}
               </option>
             ))}
           </select>
         </label>
         <button type="submit" class="d-btn primary">
-          Añadir contacto
+          {text.addContact}
         </button>
         {error && (
           <p class="d-error" role="alert">
@@ -87,20 +84,20 @@ export function Crm() {
         <input
           class="d-input"
           type="search"
-          placeholder="Buscar contacto o empresa"
-          aria-label="Buscar contacto"
+          placeholder={text.searchPlaceholder}
+          aria-label={text.searchLabel}
           value={query}
           onInput={(event) => setQuery(inputValue(event))}
         />
       </div>
 
-      <div class="d-board">
+      <div class="d-board" data-lenis-prevent>
         {STAGES.map((stage) => {
-          const column = visible.filter((customer) => customer.stage === stage.id)
+          const column = visible.filter((customer) => customer.stage === stage)
           return (
-            <section key={stage.id} class="d-column" aria-label={stage.label}>
+            <section key={stage} class="d-column" aria-label={text.stages[stage]}>
               <h4>
-                {stage.label} <span class="d-sub">{column.length}</span>
+                {text.stages[stage]} <span class="d-sub">{column.length}</span>
               </h4>
               {column.map((customer) => (
                 <button
@@ -117,7 +114,7 @@ export function Crm() {
                     </span>
                     <span>
                       {customer.name}
-                      <span class="d-sub">{customer.company || 'Particular'}</span>
+                      <span class="d-sub">{customer.company || t().common.private}</span>
                     </span>
                   </span>
                 </button>
@@ -139,6 +136,7 @@ function spentBy(customer: Customer, invoices: { customerId: string; total: numb
 
 function Detail({ customer, spent }: { customer: Customer; spent: { count: number; total: number } }) {
   const [note, setNote] = useState('')
+  const text = t().crm
   const phone = customer.phone.replace(/\D/g, '')
 
   return (
@@ -146,7 +144,7 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
       <div class="d-head" style={{ marginBottom: '1rem' }}>
         <h3>{customer.name}</h3>
         <label class="d-field" style={{ flexDirection: 'row', alignItems: 'center', gap: '0.5rem' }}>
-          <span>Etapa</span>
+          <span>{text.stage}</span>
           <select
             class="d-input"
             style={{ width: 'auto' }}
@@ -154,8 +152,8 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
             onChange={(event) => setStage(customer.id, inputValue(event) as Stage)}
           >
             {STAGES.map((stage) => (
-              <option key={stage.id} value={stage.id}>
-                {stage.label}
+              <option key={stage} value={stage}>
+                {text.stages[stage]}
               </option>
             ))}
           </select>
@@ -163,15 +161,15 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
       </div>
       <div class="d-kpis">
         <div class="d-kpi">
-          <span class="d-label">Compras</span>
+          <span class="d-label">{text.purchases}</span>
           <strong>{spent.count}</strong>
         </div>
         <div class="d-kpi">
-          <span class="d-label">Total comprado</span>
+          <span class="d-label">{text.spent}</span>
           <strong>{formatMoney(spent.total)}</strong>
         </div>
         <div class="d-kpi">
-          <span class="d-label">Alta</span>
+          <span class="d-label">{text.since}</span>
           <strong>{formatDate(customer.createdAt)}</strong>
         </div>
       </div>
@@ -185,13 +183,13 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
       >
         <input
           class="d-input"
-          placeholder="Añadir nota de seguimiento"
-          aria-label="Nota"
+          placeholder={text.notePlaceholder}
+          aria-label={text.noteLabel}
           value={note}
           onInput={(event) => setNote(inputValue(event))}
         />
         <button type="submit" class="d-btn">
-          Guardar nota
+          {text.saveNote}
         </button>
         {phone && (
           <a class="d-btn primary" href={`https://wa.me/${phone}`} target="_blank" rel="noopener">
@@ -200,7 +198,7 @@ function Detail({ customer, spent }: { customer: Customer; spent: { count: numbe
         )}
       </form>
       {customer.notes.length > 0 && (
-        <ul class="d-log">
+        <ul class="d-log" data-lenis-prevent>
           {customer.notes.map((item) => (
             <li key={item.at}>
               <time dateTime={item.at}>{formatDate(item.at)}</time>

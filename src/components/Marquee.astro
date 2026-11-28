@@ -1,0 +1,56 @@
+---
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
+// The words are written twice so the band can loop without a gap.
+const words = [...t.marquee, ...t.marquee]
+---
+
+<div class="marquee" data-marquee aria-hidden="true">
+  <div class="track" data-marquee-track>
+    {
+      words.map((word) => (
+        <span class="item">
+          {word}
+          <span class="dot" />
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    padding-block: var(--s-3);
+    user-select: none;
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
+    padding-right: var(--s-4);
+    font-size: var(--text-title);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .item:nth-child(even) {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>

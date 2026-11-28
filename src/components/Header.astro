@@ -1,31 +1,36 @@
 ---
 import Logo from './Logo.astro'
-import { NAV, HERO } from '@/data/site'
+import LangSwitch from './LangSwitch.astro'
+import { ANCHOR, NAV } from '@/data/site'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+const t = landingText(toLang(Astro.currentLocale))
 ---
 
-<header class="header" data-header>
+<header class="header" data-header data-label-open={t.ui.menuOpen} data-label-close={t.ui.menuClose}>
   <div class="wrap bar">
     <Logo />
-    <nav aria-label="Principal" class="nav" id="site-nav" data-nav>
+    <nav aria-label={t.ui.primaryNav} class="nav" id="site-nav" data-nav>
       <ul>
         {
-          NAV.map((item) => (
+          NAV.map((key) => (
             <li>
-              <a href={item.href} class="t-small">
-                {item.label}
+              <a href={`#${ANCHOR[key]}`} class="t-small">
+                {t.nav[key]}
               </a>
             </li>
           ))
         }
       </ul>
-      <a href={HERO.secondary.href} class="btn btn-primary cta" data-magnet>{HERO.secondary.label}</a>
+      <LangSwitch />
+      <a href={`#${ANCHOR.contact}`} class="btn btn-primary cta" data-magnet>{t.hero.secondary}</a>
     </nav>
     <button
       class="toggle"
       type="button"
       aria-controls="site-nav"
       aria-expanded="false"
-      aria-label="Abrir menú"
+      aria-label={t.ui.menuOpen}
       data-toggle
     >
       <span></span><span></span>
@@ -42,7 +47,7 @@ import { NAV, HERO } from '@/data/site'
   if (header && toggle && nav) {
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open))
-      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
+      toggle.setAttribute('aria-label', (open ? header.dataset.labelClose : header.dataset.labelOpen) ?? '')
       header.toggleAttribute('data-open', open)
       document.body.style.overflow = open ? 'hidden' : ''
     }
