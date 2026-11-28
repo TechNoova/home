@@ -108,7 +108,7 @@ export default function DemoApp() {
     <div class="d-app">
       <div class="d-chrome">
         <div class="d-url" aria-hidden="true">
-          app.technova.co/<b>{current.path}</b>
+          app.technoova.es/<b>{current.path}</b>
         </div>
         <ResetButton />
       </div>
