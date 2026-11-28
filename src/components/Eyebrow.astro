@@ -1,0 +1,19 @@
+---
+interface Props {
+  text: string
+  tone?: 'default' | 'inverse'
+}
+const { text, tone = 'default' } = Astro.props
+---
+
+<p class:list={['t-label', 'eyebrow', tone]}>{text}</p>
+
+<style>
+  .eyebrow {
+    color: var(--accent);
+    margin-bottom: var(--s-3);
+  }
+  .inverse {
+    color: var(--on-navy-muted);
+  }
+</style>

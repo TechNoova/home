@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro'
+import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
+---
+
+<Base title="Página no encontrada — TechNova">
+  <Header />
+  <main id="main" class="wrap section">
+    <p class="t-label muted">Error 404</p>
+    <h1 class="t-display" style="margin-top: var(--s-3)">Por aquí no es.</h1>
+    <p class="t-lead muted" style="margin-top: var(--s-4); max-width: 32rem">
+      La página que buscas no existe o se ha movido.
+    </p>
+    <a href="/" class="btn btn-primary" style="margin-top: var(--s-6)">Volver al inicio</a>
+  </main>
+  <Footer />
+</Base>

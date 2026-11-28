@@ -1,0 +1,173 @@
+---
+import Logo from './Logo.astro'
+import { NAV, HERO } from '@/data/site'
+---
+
+<header class="header" data-header>
+  <div class="wrap bar">
+    <Logo />
+    <nav aria-label="Principal" class="nav" id="site-nav" data-nav>
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} class="t-small">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={HERO.secondary.href} class="btn btn-primary cta">{HERO.secondary.label}</a>
+    </nav>
+    <button
+      class="toggle"
+      type="button"
+      aria-controls="site-nav"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+      data-toggle
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')
+  const toggle = document.querySelector<HTMLButtonElement>('[data-toggle]')
+  const nav = document.querySelector<HTMLElement>('[data-nav]')
+
+  if (header && toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open))
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
+      header.toggleAttribute('data-open', open)
+      document.body.style.overflow = open ? 'hidden' : ''
+    }
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+    nav.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false)
+    })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    })
+    window.matchMedia('(min-width: 821px)').addEventListener('change', () => setOpen(false))
+
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.85);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--t);
+  }
+  .header[data-scrolled],
+  .header[data-open] {
+    border-bottom-color: var(--line);
+  }
+  .bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .nav ul {
+    display: flex;
+    gap: var(--s-4);
+    list-style: none;
+    padding: 0;
+  }
+  .nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color var(--t);
+  }
+  .nav ul a:hover {
+    color: var(--accent);
+  }
+  .cta {
+    min-height: 2.5rem;
+  }
+  .toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: transparent;
+    position: relative;
+  }
+  .toggle span {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform var(--t);
+  }
+  .toggle span:first-child {
+    transform: translateY(-4px);
+  }
+  .toggle span:last-child {
+    transform: translateY(4px);
+  }
+  [data-open] .toggle span:first-child {
+    transform: rotate(45deg);
+  }
+  [data-open] .toggle span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  @media (max-width: 820px) {
+    .toggle {
+      display: block;
+    }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-4);
+      padding: var(--s-4) var(--gutter);
+      background: var(--bg);
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity var(--t),
+        visibility var(--t);
+    }
+    [data-open] .nav {
+      visibility: visible;
+      opacity: 1;
+    }
+    .nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .nav ul a {
+      display: block;
+      padding: var(--s-2) 0;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--text-item);
+      color: var(--ink);
+    }
+    .cta {
+      min-height: 3rem;
+    }
+  }
+</style>

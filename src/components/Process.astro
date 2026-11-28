@@ -1,0 +1,85 @@
+---
+import SectionHead from './SectionHead.astro'
+import { PROCESS, PROCESS_INTRO, GUARANTEES } from '@/data/site'
+---
+
+<section id="proceso" class="section soft" aria-labelledby="process-title">
+  <div class="wrap">
+    <SectionHead id="process-title" {...PROCESS_INTRO} />
+    <ol class="steps">
+      {
+        PROCESS.map((step, index) => (
+          <li>
+            <span class="t-label step-num">Paso {String(index + 1).padStart(2, '0')}</span>
+            <h3 class="t-item">{step.title}</h3>
+            <p class="t-small muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <ul class="guarantees">
+      {
+        GUARANTEES.map((item) => (
+          <li>
+            <strong class="t-small">{item.title}</strong>
+            <span class="t-small muted">{item.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .soft {
+    background: var(--bg-soft);
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .steps li {
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line-strong);
+  }
+  .step-num {
+    color: var(--accent);
+  }
+  .steps h3 {
+    margin-block: var(--s-2) var(--s-1);
+  }
+  .guarantees {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-12);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .guarantees li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .guarantees strong {
+    font-weight: 500;
+  }
+  @media (max-width: 960px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--s-6);
+    }
+  }
+  @media (max-width: 600px) {
+    .steps,
+    .guarantees {
+      grid-template-columns: 1fr;
+    }
+    .guarantees {
+      margin-top: var(--s-8);
+    }
+  }
+</style>

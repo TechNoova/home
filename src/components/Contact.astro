@@ -1,0 +1,153 @@
+---
+import Eyebrow from './Eyebrow.astro'
+import { CONTACT, SERVICES, WHATSAPP_DEFAULT } from '@/data/site'
+const { form } = CONTACT
+---
+
+<section id="contacto" class="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div>
+      <Eyebrow text={CONTACT.eyebrow} tone="inverse" />
+      <h2 id="contact-title" class="t-display title">{CONTACT.title}</h2>
+      <p class="t-lead lead">{CONTACT.lead}</p>
+      <p class="t-small note">
+        {CONTACT.response}
+        <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener">Escribir directamente</a>
+      </p>
+    </div>
+
+    <form class="form" data-contact-form>
+      <label>
+        <span class="t-label">{form.name}</span>
+        <input name="name" required autocomplete="name" maxlength="80" />
+      </label>
+      <label>
+        <span class="t-label">{form.company}</span>
+        <input name="company" autocomplete="organization" maxlength="80" />
+      </label>
+      <label class="full">
+        <span class="t-label">{form.service}</span>
+        <select name="service">
+          <option value="">{form.anyService}</option>
+          {SERVICES.map((service) => <option value={service.title}>{service.title}</option>)}
+        </select>
+      </label>
+      <label class="full">
+        <span class="t-label">{form.message}</span>
+        <textarea name="message" rows="4" maxlength="800" placeholder={form.messagePlaceholder}></textarea>
+      </label>
+      <button type="submit" class="btn submit full">
+        {form.submit} <span class="arrow" aria-hidden="true">→</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { whatsappUrl } from '@/data/site'
+
+  const formEl = document.querySelector<HTMLFormElement>('[data-contact-form]')
+  formEl?.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const data = new FormData(formEl)
+    const read = (key: string) => String(data.get(key) ?? '').trim()
+    const lines = [
+      `Hola, soy ${read('name')}${read('company') ? ` de ${read('company')}` : ''}.`,
+      read('service') ? `Me interesa: ${read('service')}.` : '',
+      read('message'),
+    ].filter(Boolean)
+    window.open(whatsappUrl(lines.join('\n')), '_blank', 'noopener')
+  })
+</script>
+
+<style>
+  .contact {
+    background: var(--navy);
+    color: var(--on-navy);
+    padding-block: var(--section-y);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--s-12);
+    align-items: end;
+  }
+  .title {
+    max-width: 10ch;
+  }
+  .lead {
+    margin-top: var(--s-4);
+    color: var(--on-navy-muted);
+    max-width: 30rem;
+  }
+  .note {
+    margin-top: var(--s-4);
+    color: var(--on-navy-muted);
+  }
+  .note a {
+    color: var(--on-navy);
+    margin-left: 0.25rem;
+  }
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+  }
+  .full {
+    grid-column: 1 / -1;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    color: var(--on-navy-muted);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgb(232 238 252 / 0.25);
+    color: var(--on-navy);
+    font-size: var(--text-body);
+    transition: border-color var(--t);
+    resize: vertical;
+  }
+  select option {
+    color: var(--ink);
+  }
+  textarea::placeholder {
+    color: rgb(169 184 214 / 0.6);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-bottom-color: var(--on-navy);
+  }
+  .submit {
+    margin-top: var(--s-2);
+    background: #fff;
+    color: var(--navy);
+  }
+  .submit:hover {
+    background: var(--accent-soft);
+  }
+  .contact :focus-visible {
+    outline-color: #fff;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-8);
+    }
+  }
+  @media (max-width: 520px) {
+    .form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

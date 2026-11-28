@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro'
+import { NAV, FOOTER, BRAND } from '@/data/site'
+const year = new Date().getFullYear()
+---
+
+<footer class="footer">
+  <div class="wrap grid">
+    <div>
+      <Logo />
+      <p class="t-small muted slogan">{FOOTER.slogan}</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} class="t-small">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p class="t-label muted">© {year} {BRAND.name}. {FOOTER.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--s-8) var(--s-4);
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-4);
+  }
+  .slogan {
+    margin-top: var(--s-2);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-4);
+  }
+  a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: color var(--t);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .legal {
+    margin-top: var(--s-8);
+  }
+</style>

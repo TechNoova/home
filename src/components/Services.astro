@@ -1,0 +1,79 @@
+---
+import SectionHead from './SectionHead.astro'
+import { SERVICES, SERVICES_INTRO } from '@/data/site'
+---
+
+<section id="servicios" class="section" aria-labelledby="services-title">
+  <div class="wrap">
+    <SectionHead id="services-title" {...SERVICES_INTRO} />
+    <ol class="list">
+      {
+        SERVICES.map((service, index) => (
+          <li class="row">
+            <span class="t-label muted num">{String(index + 1).padStart(2, '0')}</span>
+            <h3 class="t-item">{service.title}</h3>
+            <div class="body">
+              <p class="muted">{service.summary}</p>
+              <ul class="tags" aria-label="Incluye">
+                {service.includes.map((item) => (
+                  <li class="t-label">{item}</li>
+                ))}
+              </ul>
+            </div>
+            <a href={`#demo-${service.demo}`} class="t-small demo-link">
+              Ver demo <span class="arrow" aria-hidden="true">→</span>
+              <span class="sr-only">de {service.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .list {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    gap: var(--s-4);
+    align-items: baseline;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .body p {
+    font-size: var(--text-small);
+    max-width: 34rem;
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    margin-top: var(--s-2);
+    color: var(--ink);
+  }
+  .demo-link {
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .demo-link:hover {
+    color: var(--accent-hover);
+  }
+  @media (max-width: 960px) {
+    .row {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--s-2) var(--s-2);
+    }
+    .body,
+    .demo-link {
+      grid-column: 2;
+    }
+  }
+</style>

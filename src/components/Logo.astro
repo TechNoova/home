@@ -1,0 +1,30 @@
+---
+import { BRAND } from '@/data/site'
+---
+
+<a href="/" class="logo" aria-label={`${BRAND.name}, inicio`}>
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="var(--accent)"></rect>
+    <path d="M16 7 25 11.5 16 16 7 11.5Z" fill="#fff"></path>
+    <path
+      d="M7 16.5 16 21l9-4.5M7 21l9 4.5 9-4.5"
+      fill="none"
+      stroke="#fff"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  <span>{BRAND.name}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+</style>
