@@ -14,3 +14,7 @@ Requiere Node 22.12 o superior.
 - Textos y datos: [`src/data/site.ts`](src/data/site.ts)
 - Tokens de diseño: [`src/styles/global.css`](src/styles/global.css) · reglas en [`DESIGN.md`](DESIGN.md)
 - Demos: [`src/demos/`](src/demos) (estado compartido en `store.ts`, vistas en `views/`)
+
+## Despliegue
+
+Vercel (proyecto `technoova-home`, plan Hobby) despliega solo cada push a `main`. El dominio `technoova.es` usa las DNS de Cloudflare, que apuntan a Vercel.
