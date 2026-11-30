@@ -1,0 +1,27 @@
+---
+// Privacy policy, also the data-deletion instructions URL for Meta (/privacidad#borrar-datos).
+import Base from '@/layouts/Base.astro'
+import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
+import { BRAND } from '@/data/site'
+import { homePath } from '@/i18n/locales'
+import { privacyText as t } from '@/i18n/privacy'
+---
+
+<Base title={`${t.title} — ${BRAND.name}`} description={t.intro}>
+  <Header />
+  <main id="main" class="wrap section" style="max-width: 46rem">
+    <p class="t-label muted">{t.label}</p>
+    <h1 class="t-display" style="margin-top: var(--s-3)">{t.title}</h1>
+    <p class="muted" style="margin-top: var(--s-3)">{t.updated}</p>
+    <p class="t-lead" style="margin-top: var(--s-4)">{t.intro}</p>
+    {t.sections.map((section) => (
+      <section id={section.id} style="margin-top: var(--s-6)">
+        <h2 class="t-title">{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => <p class="muted" style="margin-top: var(--s-3)">{paragraph}</p>)}
+      </section>
+    ))}
+    <a href={homePath('es')} class="btn btn-primary" style="margin-top: var(--s-8)">{t.back}</a>
+  </main>
+  <Footer />
+</Base>
