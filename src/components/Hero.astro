@@ -48,9 +48,10 @@ const { titleBefore, titleWord, titleAfter, titleWords } = t.hero
   .title {
     max-width: 18ch;
   }
-  /* Atomic so the script can pin its width to the widest word; one word never wraps. */
+  /* On a line of its own: a short word then leaves no gap before the rest of the title, and no word moves the lines
+     around it. One word never wraps. */
   .rotator {
-    display: inline-block;
+    display: block;
     white-space: nowrap;
     text-align: left;
   }
