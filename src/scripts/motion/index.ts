@@ -25,7 +25,7 @@ const media = gsap.matchMedia()
 
 media.add('(prefers-reduced-motion: no-preference)', () => {
   const stopSmooth = smoothScroll()
-  heroIntro()
+  const stopHero = heroIntro()
   reveals()
   scrubText()
   processSteps()
@@ -33,6 +33,7 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
   magnets()
   const stopVelocity = velocityEffects()
   return () => {
+    stopHero()
     stopVelocity()
     stopSmooth()
   }

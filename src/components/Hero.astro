@@ -6,13 +6,16 @@ import { landingText } from '@/i18n/landing'
 import { ANCHOR } from '@/data/site'
 const lang = toLang(Astro.currentLocale)
 const t = landingText(lang)
+const { titleBefore, titleWord, titleAfter, titleWords } = t.hero
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <Field variant="hero" />
   <div class="wrap inner" data-parallax>
     <Eyebrow text={t.hero.eyebrow} />
-    <h1 id="hero-title" class="t-display title" data-split="hero">{t.hero.title}</h1>
+    <h1 id="hero-title" class="t-display title" data-split="hero" aria-label={t.hero.title}>
+      <span aria-hidden="true">{titleBefore}<span class="rotator" data-rotator data-words={JSON.stringify(titleWords)}>{titleWord}</span>{titleAfter}</span>
+    </h1>
     <p class="t-lead muted lead" data-hero-intro>{t.hero.lead}</p>
     <div class="actions" data-hero-intro>
       <a href={`#${ANCHOR.demos}`} class="btn btn-primary" data-magnet>
@@ -44,6 +47,12 @@ const t = landingText(lang)
   }
   .title {
     max-width: 18ch;
+  }
+  /* Atomic so the script can pin its width to the widest word; one word never wraps. */
+  .rotator {
+    display: inline-block;
+    white-space: nowrap;
+    text-align: left;
   }
   .lead {
     max-width: 36rem;

@@ -24,6 +24,10 @@ export const zh: LandingText = {
   hero: {
     eyebrow: '以科技，走得更远。',
     title: '为考卡山谷省企业打造网站与软件。',
+    titleBefore: '为考卡山谷省',
+    titleWord: '企业',
+    titleAfter: '打造网站与软件。',
+    titleWords: ['餐厅', '眼镜店', '修理厂', '诊所', '商店'],
     lead: '我们为您设计并打造帮助企业销售、管理和成长的软件。省心省力：您专注业务，技术稳定运行交给我们。',
     primary: '体验演示',
     secondary: '与我们沟通',

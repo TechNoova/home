@@ -24,6 +24,10 @@ export const en: LandingText = {
   hero: {
     eyebrow: 'Technology to take you further.',
     title: 'Websites and software for businesses in Valle del Cauca.',
+    titleBefore: 'Websites and software for ',
+    titleWord: 'businesses',
+    titleAfter: ' in Valle del Cauca.',
+    titleWords: ['restaurants', 'opticians', 'workshops', 'clinics', 'shops'],
     lead: 'We design and build the software your business uses to sell, stay organized and grow. No hassle: you run the business, and we make sure the technology just works.',
     primary: 'Try the demos',
     secondary: 'Let’s talk',

@@ -22,6 +22,10 @@ export const es = {
   hero: {
     eyebrow: 'Tecnología para llegar más lejos.',
     title: 'Páginas web y software para negocios del Valle del Cauca.',
+    titleBefore: 'Páginas web y software para ',
+    titleWord: 'negocios',
+    titleAfter: ' del Valle del Cauca.',
+    titleWords: ['restaurantes', 'ópticas', 'talleres', 'consultorios', 'tiendas'],
     lead: 'Diseñamos y construimos el software con el que tu empresa vende, organiza y crece. Sin complicaciones: tú te ocupas del negocio y nosotros de que la tecnología funcione.',
     primary: 'Probar las demos',
     secondary: 'Hablemos',

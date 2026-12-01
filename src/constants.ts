@@ -80,6 +80,12 @@ export const MOTION = Object.freeze({
   demoLiftScale: 0.94,
   demoLiftY: 60,
   heroParallax: -18,
+  /** Hero title word that cycles through sectors: pause between changes (ms) and one change in seconds. */
+  rotateEveryMs: 2600,
+  rotateDuration: 0.4,
+  /** How far the word travels out and in, in % of its own height (the title line mask clips it). */
+  rotateShift: 110,
+  rotateExitEase: 'power2.in',
   scrambleChars: 'upperCase',
   scrambleDuration: 0.8,
   refreshDebounceMs: 200,
@@ -110,6 +116,8 @@ export const MOTION_HOOK = Object.freeze({
   parallax: '[data-parallax]',
   progress: '[data-progress]',
   heroIntro: '[data-hero-intro]',
+  rotator: '[data-rotator]',
+  rotatorWord: '[data-rotator-word]',
   skew: '[data-skew]',
   marquee: '[data-marquee]',
   marqueeTrack: '[data-marquee-track]',
