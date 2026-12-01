@@ -1,7 +1,7 @@
 /** Spanish copy of the landing. Source language: the other dictionaries follow this shape. */
 export const es = {
   meta: {
-    title: 'Páginas web y software para negocios en Cali y el Valle del Cauca | TechNoova',
+    title: 'TechNoova | Páginas web y software para negocios en Cali y el Valle del Cauca',
     description:
       'Hacemos la página web, la tienda online y el software de tu negocio en Cali, Yumbo y todo el Valle del Cauca. Pide una muestra gratis, sin compromiso.',
   },

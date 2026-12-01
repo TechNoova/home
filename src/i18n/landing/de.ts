@@ -3,7 +3,7 @@ import type { LandingText } from './es'
 
 export const de: LandingText = {
   meta: {
-    title: 'Websites und Software für Unternehmen in Cali und im Valle del Cauca | TechNoova',
+    title: 'TechNoova | Websites und Software für Unternehmen in Cali und im Valle del Cauca',
     description:
       'Wir erstellen die Website, den Onlineshop und die Software Ihres Unternehmens in Cali, Yumbo und im gesamten Valle del Cauca. Fordern Sie ein kostenloses Muster an, unverbindlich.',
   },

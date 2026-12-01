@@ -3,7 +3,7 @@ import type { LandingText } from './es'
 
 export const zh: LandingText = {
   meta: {
-    title: '为卡利和考卡山谷省（Valle del Cauca）企业打造网站与软件 | TechNoova',
+    title: 'TechNoova | 为卡利和考卡山谷省（Valle del Cauca）企业打造网站与软件',
     description:
       '我们在卡利、云博（Yumbo）及整个考卡山谷省，为您的企业制作网站、网店和软件。欢迎申请免费样品，无需任何承诺。',
   },

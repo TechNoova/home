@@ -3,7 +3,7 @@ import '@/styles/global.css'
 import { landingText } from '@/i18n/landing'
 import { LOCALE_META, LOCALES, homePath, toLang } from '@/i18n/locales'
 import { MOTION, SEO_CONFIG } from '@/constants'
-import { faqJsonLd, organizationJsonLd } from '@/data/seo'
+import { faqJsonLd, organizationJsonLd, websiteJsonLd } from '@/data/seo'
 
 interface Props {
   title?: string
@@ -17,7 +17,7 @@ const t = landingText(lang)
 const { title = t.meta.title, description = t.meta.description, withFaq = false } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL(SEO_CONFIG.ogImagePath, Astro.site)
-const structuredData = [organizationJsonLd(Astro.site!), ...(withFaq ? [faqJsonLd(t.faq.items)] : [])]
+const structuredData = [organizationJsonLd(Astro.site!), websiteJsonLd(Astro.site!), ...(withFaq ? [faqJsonLd(t.faq.items)] : [])]
 ---
 
 <!doctype html>

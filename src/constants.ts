@@ -10,6 +10,8 @@ export const CONTACT_CONFIG = Object.freeze({
 /** Search and sharing data (src/data/seo.ts, src/layouts/Base.astro, src/pages/sitemap.xml.ts). */
 export const SEO_CONFIG = Object.freeze({
   siteName: 'TechNoova',
+  /** Other ways people write the name: Google uses them to match brand searches to this site. */
+  alternateNames: Object.freeze(['Technoova', 'TechNoova Colombia', 'technoova.es']),
   ogImagePath: '/og.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,

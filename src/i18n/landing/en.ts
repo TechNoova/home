@@ -3,7 +3,7 @@ import type { LandingText } from './es'
 
 export const en: LandingText = {
   meta: {
-    title: 'Websites and software for businesses in Cali and Valle del Cauca | TechNoova',
+    title: 'TechNoova | Websites and software for businesses in Cali and Valle del Cauca',
     description:
       'We build the website, online store and software for your business in Cali, Yumbo and all of Valle del Cauca. Ask for a free sample, no strings attached.',
   },

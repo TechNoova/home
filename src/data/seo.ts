@@ -15,7 +15,9 @@ export function organizationJsonLd(site: URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': new URL('/#organization', site).href,
     name: SEO_CONFIG.siteName,
+    alternateName: SEO_CONFIG.alternateNames,
     url: new URL('/', site).href,
     logo: new URL(SEO_CONFIG.logoPath, site).href,
     image: new URL(SEO_CONFIG.ogImagePath, site).href,
@@ -31,6 +33,18 @@ export function organizationJsonLd(site: URL) {
     areaServed: SEO_CONFIG.areaServed,
     priceRange: SEO_CONFIG.priceRange,
     sameAs: SEO_CONFIG.sameAs,
+  }
+}
+
+/** The site itself, so Google shows «TechNoova» as the site name and ties brand searches to it. */
+export function websiteJsonLd(site: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SEO_CONFIG.siteName,
+    alternateName: SEO_CONFIG.alternateNames,
+    url: new URL('/', site).href,
+    publisher: { '@id': new URL('/#organization', site).href },
   }
 }
 
