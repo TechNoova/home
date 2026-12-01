@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const fr: LandingText = {
   meta: {
-    title: 'TechNoova — La technologie pour aller plus loin.',
+    title: 'Sites web et logiciels pour les entreprises de Cali et du Valle del Cauca | TechNoova',
     description:
-      'Développement de logiciels d’entreprise, sites web, automatisation, intelligence artificielle et systèmes ERP, CRM et POS pour les entreprises qui veulent grandir.',
+      'Nous créons le site web, la boutique en ligne et le logiciel de votre entreprise à Cali, Yumbo et dans tout le Valle del Cauca. Demandez un échantillon gratuit, sans engagement.',
   },
   ui: {
     skip: 'Aller au contenu',
@@ -22,8 +22,8 @@ export const fr: LandingText = {
   },
   nav: { services: 'Services', demos: 'Démos', process: 'Méthode', contact: 'Contact' },
   hero: {
-    eyebrow: 'Logiciel · Web · Automatisation · IA',
-    title: 'La technologie pour aller plus loin.',
+    eyebrow: 'La technologie pour aller plus loin.',
+    title: 'Sites web et logiciels pour les entreprises du Valle del Cauca.',
     lead: 'Nous concevons et développons le logiciel avec lequel votre entreprise vend, s’organise et grandit. Sans complications : vous vous occupez de votre activité, nous veillons à ce que la technologie fonctionne.',
     primary: 'Essayer les démos',
     secondary: 'Parlons-en',
@@ -119,6 +119,32 @@ export const fr: LandingText = {
     { title: 'Vos données vous appartiennent', text: 'Exportables à tout moment, sans engagement.' },
     { title: 'Fonctionne sur tous les appareils', text: 'Ordinateur, tablette ou mobile, sans rien installer.' },
   ],
+  faq: {
+    eyebrow: 'Questions fréquentes',
+    title: 'Ce que l’on nous demande le plus.',
+    items: [
+      {
+        q: 'Combien coûte un site web ?',
+        a: 'À partir de 59 900 COP par mois. Cela comprend le site, votre WhatsApp Business et votre fiche Google. Le premier mois se paie au démarrage.',
+      },
+      {
+        q: 'Puis-je voir le résultat avant de payer ?',
+        a: 'Oui. Nous préparons gratuitement un échantillon de votre site, sans engagement. Demandez-le via le formulaire de contact.',
+      },
+      {
+        q: 'Dans quelles villes travaillez-vous ?',
+        a: 'Nous sommes basés à Yumbo et travaillons avec des entreprises de Cali, Yumbo, Palmira, Jamundí et de tout le Valle del Cauca. Tout se fait en ligne.',
+      },
+      {
+        q: 'Quels types d’entreprises accompagnez-vous ?',
+        a: 'Restaurants, opticiens, ateliers, cabinets, boutiques et toute entreprise qui veut vendre davantage sur internet.',
+      },
+      {
+        q: 'Faites-vous aussi du logiciel sur mesure ?',
+        a: 'Oui : systèmes de vente (POS), inventaire, CRM, automatisations et intelligence artificielle pour votre entreprise.',
+      },
+    ],
+  },
   contact: {
     eyebrow: '04 — Contact',
     title: 'Demandez votre échantillon gratuit.',
@@ -147,6 +173,7 @@ export const fr: LandingText = {
   footer: {
     slogan: 'Nous transformons les entreprises en opportunités.',
     rights: 'Tous droits réservés.',
+    location: 'TechNoova · Yumbo, Valle del Cauca, Colombie',
   },
   notFound: {
     title: 'Page introuvable',

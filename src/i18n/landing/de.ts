@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const de: LandingText = {
   meta: {
-    title: 'TechNoova — Technologie, die Sie weiterbringt.',
+    title: 'Websites und Software für Unternehmen in Cali und im Valle del Cauca | TechNoova',
     description:
-      'Unternehmenssoftware, Websites, Automatisierung, künstliche Intelligenz sowie ERP-, CRM- und POS-Systeme für Unternehmen, die wachsen wollen.',
+      'Wir erstellen die Website, den Onlineshop und die Software Ihres Unternehmens in Cali, Yumbo und im gesamten Valle del Cauca. Fordern Sie ein kostenloses Muster an, unverbindlich.',
   },
   ui: {
     skip: 'Zum Inhalt springen',
@@ -22,8 +22,8 @@ export const de: LandingText = {
   },
   nav: { services: 'Leistungen', demos: 'Demos', process: 'Ablauf', contact: 'Kontakt' },
   hero: {
-    eyebrow: 'Software · Web · Automatisierung · KI',
-    title: 'Technologie, die Sie weiterbringt.',
+    eyebrow: 'Technologie, die Sie weiterbringt.',
+    title: 'Websites und Software für Unternehmen im Valle del Cauca.',
     lead: 'Wir entwerfen und bauen die Software, mit der Ihr Unternehmen verkauft, sich organisiert und wächst. Ganz unkompliziert: Sie kümmern sich um Ihr Geschäft, wir sorgen dafür, dass die Technik läuft.',
     primary: 'Demos testen',
     secondary: 'Kontakt',
@@ -119,6 +119,32 @@ export const de: LandingText = {
     { title: 'Ihre Daten gehören Ihnen', text: 'Jederzeit exportierbar, ohne Bindung.' },
     { title: 'Läuft auf jedem Gerät', text: 'Computer, Tablet oder Smartphone, ohne Installation.' },
   ],
+  faq: {
+    eyebrow: 'Häufige Fragen',
+    title: 'Was uns am häufigsten gefragt wird.',
+    items: [
+      {
+        q: 'Was kostet eine Website?',
+        a: 'Ab 59.900 COP pro Monat. Enthalten sind die Website, Ihr WhatsApp Business und Ihr Google-Eintrag. Der erste Monat wird zum Start bezahlt.',
+      },
+      {
+        q: 'Kann ich sehen, wie sie aussehen würde, bevor ich bezahle?',
+        a: 'Ja. Wir erstellen Ihnen kostenlos und unverbindlich ein Muster Ihrer Website. Fordern Sie es über das Kontaktformular an.',
+      },
+      {
+        q: 'In welchen Städten arbeiten Sie?',
+        a: 'Wir sitzen in Yumbo und arbeiten mit Unternehmen in Cali, Yumbo, Palmira, Jamundí und im gesamten Valle del Cauca. Alles läuft online.',
+      },
+      {
+        q: 'Welche Arten von Unternehmen betreuen Sie?',
+        a: 'Restaurants, Optiker, Werkstätten, Praxen, Geschäfte und jedes Unternehmen, das online mehr verkaufen möchte.',
+      },
+      {
+        q: 'Entwickeln Sie auch individuelle Software?',
+        a: 'Ja: Verkaufssysteme (POS), Lagerverwaltung, CRM, Automatisierungen und künstliche Intelligenz für Ihr Unternehmen.',
+      },
+    ],
+  },
   contact: {
     eyebrow: '04 — Kontakt',
     title: 'Fordern Sie Ihr kostenloses Muster an.',
@@ -147,6 +173,7 @@ export const de: LandingText = {
   footer: {
     slogan: 'Wir machen aus Geschäften Chancen.',
     rights: 'Alle Rechte vorbehalten.',
+    location: 'TechNoova · Yumbo, Valle del Cauca, Kolumbien',
   },
   notFound: {
     title: 'Seite nicht gefunden',

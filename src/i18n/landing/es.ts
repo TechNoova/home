@@ -1,9 +1,9 @@
 /** Spanish copy of the landing. Source language: the other dictionaries follow this shape. */
 export const es = {
   meta: {
-    title: 'TechNoova — Tecnología para llegar más lejos.',
+    title: 'Páginas web y software para negocios en Cali y el Valle del Cauca | TechNoova',
     description:
-      'Desarrollo de software empresarial, páginas web, automatización, inteligencia artificial y sistemas ERP, CRM y POS para empresas que quieren crecer.',
+      'Hacemos la página web, la tienda online y el software de tu negocio en Cali, Yumbo y todo el Valle del Cauca. Pide una muestra gratis, sin compromiso.',
   },
   ui: {
     skip: 'Saltar al contenido',
@@ -20,8 +20,8 @@ export const es = {
   },
   nav: { services: 'Servicios', demos: 'Demos', process: 'Proceso', contact: 'Contacto' },
   hero: {
-    eyebrow: 'Software · Web · Automatización · IA',
-    title: 'Tecnología para llegar más lejos.',
+    eyebrow: 'Tecnología para llegar más lejos.',
+    title: 'Páginas web y software para negocios del Valle del Cauca.',
     lead: 'Diseñamos y construimos el software con el que tu empresa vende, organiza y crece. Sin complicaciones: tú te ocupas del negocio y nosotros de que la tecnología funcione.',
     primary: 'Probar las demos',
     secondary: 'Hablemos',
@@ -117,6 +117,32 @@ export const es = {
     { title: 'Tus datos son tuyos', text: 'Exportables en cualquier momento, sin ataduras.' },
     { title: 'Funciona en cualquier dispositivo', text: 'Ordenador, tablet o móvil, sin instalar nada.' },
   ],
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    title: 'Lo que más nos preguntan.',
+    items: [
+      {
+        q: '¿Cuánto cuesta una página web?',
+        a: 'Desde $59.900 al mes. Incluye la página, tu WhatsApp Business y tu ficha de Google. El primer mes se paga al empezar.',
+      },
+      {
+        q: '¿Puedo ver cómo quedaría antes de pagar?',
+        a: 'Sí. Te preparamos una muestra gratis de tu página, sin compromiso. Pídela en el formulario de contacto.',
+      },
+      {
+        q: '¿En qué ciudades trabajan?',
+        a: 'Estamos en Yumbo y trabajamos con negocios de Cali, Yumbo, Palmira, Jamundí y todo el Valle del Cauca. Todo se hace en línea.',
+      },
+      {
+        q: '¿Qué tipo de negocios atienden?',
+        a: 'Restaurantes, ópticas, talleres, consultorios, tiendas y cualquier negocio que quiera vender más por internet.',
+      },
+      {
+        q: '¿Hacen también software a medida?',
+        a: 'Sí: sistemas de ventas (POS), inventario, CRM, automatizaciones e inteligencia artificial para tu empresa.',
+      },
+    ],
+  },
   contact: {
     eyebrow: '04 — Contacto',
     title: 'Pide tu muestra gratis.',
@@ -145,6 +171,7 @@ export const es = {
   footer: {
     slogan: 'Transformamos negocios en oportunidades.',
     rights: 'Todos los derechos reservados.',
+    location: 'TechNoova · Yumbo, Valle del Cauca, Colombia',
   },
   notFound: {
     title: 'Página no encontrada',

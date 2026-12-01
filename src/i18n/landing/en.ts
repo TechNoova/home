@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const en: LandingText = {
   meta: {
-    title: 'TechNoova — Technology to take you further.',
+    title: 'Websites and software for businesses in Cali and Valle del Cauca | TechNoova',
     description:
-      'Business software development, websites, automation, artificial intelligence and ERP, CRM and POS systems for companies that want to grow.',
+      'We build the website, online store and software for your business in Cali, Yumbo and all of Valle del Cauca. Ask for a free sample, no strings attached.',
   },
   ui: {
     skip: 'Skip to content',
@@ -22,8 +22,8 @@ export const en: LandingText = {
   },
   nav: { services: 'Services', demos: 'Demos', process: 'Process', contact: 'Contact' },
   hero: {
-    eyebrow: 'Software · Web · Automation · AI',
-    title: 'Technology to take you further.',
+    eyebrow: 'Technology to take you further.',
+    title: 'Websites and software for businesses in Valle del Cauca.',
     lead: 'We design and build the software your business uses to sell, stay organized and grow. No hassle: you run the business, and we make sure the technology just works.',
     primary: 'Try the demos',
     secondary: 'Let’s talk',
@@ -119,6 +119,32 @@ export const en: LandingText = {
     { title: 'Your data is yours', text: 'Export it at any time, no strings attached.' },
     { title: 'Works on any device', text: 'Computer, tablet or phone, nothing to install.' },
   ],
+  faq: {
+    eyebrow: 'Frequently asked questions',
+    title: 'What people ask us most.',
+    items: [
+      {
+        q: 'How much does a website cost?',
+        a: 'From COP 59,900 a month. It includes the website, your WhatsApp Business and your Google listing. The first month is paid when we start.',
+      },
+      {
+        q: 'Can I see how it would look before paying?',
+        a: 'Yes. We prepare a free sample of your website for you, no strings attached. Ask for it in the contact form.',
+      },
+      {
+        q: 'Which cities do you work in?',
+        a: 'We are based in Yumbo and work with businesses in Cali, Yumbo, Palmira, Jamundí and all of Valle del Cauca. Everything is done online.',
+      },
+      {
+        q: 'What kinds of businesses do you work with?',
+        a: 'Restaurants, opticians, workshops, clinics, shops and any business that wants to sell more online.',
+      },
+      {
+        q: 'Do you also build custom software?',
+        a: 'Yes: point-of-sale (POS) systems, inventory, CRM, automations and artificial intelligence for your company.',
+      },
+    ],
+  },
   contact: {
     eyebrow: '04 — Contact',
     title: 'Get your free sample.',
@@ -147,6 +173,7 @@ export const en: LandingText = {
   footer: {
     slogan: 'We turn businesses into opportunities.',
     rights: 'All rights reserved.',
+    location: 'TechNoova · Yumbo, Valle del Cauca, Colombia',
   },
   notFound: {
     title: 'Page not found',

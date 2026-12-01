@@ -7,6 +7,26 @@ export const CONTACT_CONFIG = Object.freeze({
   whatsappNumber: '573137022646',
 })
 
+/** Search and sharing data (src/data/seo.ts, src/layouts/Base.astro, src/pages/sitemap.xml.ts). */
+export const SEO_CONFIG = Object.freeze({
+  siteName: 'TechNoova',
+  ogImagePath: '/og.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  logoPath: '/favicon.svg',
+  email: 'contacto@technoova.es',
+  priceRange: '$$',
+  streetAddress: 'Calle 15B No 2-05, Barrio Puerto Isaacs',
+  locality: 'Yumbo',
+  region: 'Valle del Cauca',
+  countryCode: 'CO',
+  areaServed: Object.freeze(['Cali', 'Yumbo', 'Palmira', 'Jamundí', 'Valle del Cauca']),
+  sameAs: Object.freeze([
+    'https://www.facebook.com/profile.php?id=61597219884865',
+    'https://www.instagram.com/technoova.col/',
+  ]),
+})
+
 /** Free-sample form: where it posts (the service in sitios/formulario) and the lengths that service accepts. */
 export const SAMPLE_FORM = Object.freeze({
   endpoint: 'https://pop.technoova.es/api/muestra',

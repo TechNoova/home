@@ -16,6 +16,7 @@ export const ANCHOR = Object.freeze({
   services: 'servicios',
   demos: 'demos',
   process: 'proceso',
+  faq: 'preguntas',
   contact: 'contacto',
 })
 

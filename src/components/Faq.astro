@@ -1,0 +1,59 @@
+---
+import SectionHead from './SectionHead.astro'
+import { toLang } from '@/i18n/locales'
+import { landingText } from '@/i18n/landing'
+import { ANCHOR } from '@/data/site'
+const lang = toLang(Astro.currentLocale)
+const t = landingText(lang)
+---
+
+<section id={ANCHOR.faq} class="section" aria-labelledby="faq-title">
+  <div class="wrap">
+    <SectionHead id="faq-title" eyebrow={t.faq.eyebrow} title={t.faq.title} />
+    <div class="list" data-reveal-group>
+      {
+        t.faq.items.map((item) => (
+          <details>
+            <summary class="t-item">{item.q}</summary>
+            <p class="t-small muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .list {
+    max-width: 48rem;
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    flex: none;
+    color: var(--accent);
+    transition: transform var(--t);
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding-bottom: var(--s-3);
+    max-width: 40rem;
+  }
+</style>

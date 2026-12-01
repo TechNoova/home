@@ -2,17 +2,22 @@
 import '@/styles/global.css'
 import { landingText } from '@/i18n/landing'
 import { LOCALE_META, LOCALES, homePath, toLang } from '@/i18n/locales'
-import { MOTION } from '@/constants'
+import { MOTION, SEO_CONFIG } from '@/constants'
+import { faqJsonLd, organizationJsonLd } from '@/data/seo'
 
 interface Props {
   title?: string
   description?: string
+  /** True on pages that show the FAQ section, so the FAQPage data matches what the visitor sees. */
+  withFaq?: boolean
 }
 
 const lang = toLang(Astro.currentLocale)
 const t = landingText(lang)
-const { title = t.meta.title, description = t.meta.description } = Astro.props
+const { title = t.meta.title, description = t.meta.description, withFaq = false } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImage = new URL(SEO_CONFIG.ogImagePath, Astro.site)
+const structuredData = [organizationJsonLd(Astro.site!), ...(withFaq ? [faqJsonLd(t.faq.items)] : [])]
 ---
 
 <!doctype html>
@@ -30,8 +35,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={LOCALE_META[lang].og} />
+    <meta property="og:site_name" content={SEO_CONFIG.siteName} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(SEO_CONFIG.ogImageWidth)} />
+    <meta property="og:image:height" content={String(SEO_CONFIG.ogImageHeight)} />
+    <meta name="twitter:card" content="summary_large_image" />
     {LOCALES.map((code) => <link rel="alternate" hreflang={LOCALE_META[code].html} href={new URL(homePath(code), Astro.site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <script is:inline define:vars={{ readyClass: MOTION.readyClass, failSafeMs: MOTION.failSafeMs }}>
       // Pre-hide what GSAP will reveal, so the first paint does not flash.
       // If motion never starts (script blocked, error), show everything anyway.

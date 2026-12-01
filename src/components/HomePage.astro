@@ -7,11 +7,12 @@ import Marquee from './Marquee.astro'
 import Services from './Services.astro'
 import Demos from './Demos.astro'
 import Process from './Process.astro'
+import Faq from './Faq.astro'
 import Contact from './Contact.astro'
 import Footer from './Footer.astro'
 ---
 
-<Base>
+<Base withFaq>
   <Header />
   <main id="main">
     <Hero />
@@ -19,6 +20,7 @@ import Footer from './Footer.astro'
     <Services />
     <Demos />
     <Process />
+    <Faq />
     <Contact />
   </main>
   <Footer />

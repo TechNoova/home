@@ -5,7 +5,7 @@ export type Lang = (typeof LOCALES)[number]
 export const DEFAULT_LANG: Lang = 'es'
 
 export const LOCALE_META: Record<Lang, { label: string; short: string; html: string; intl: string; og: string }> = {
-  es: { label: 'Español', short: 'ES', html: 'es', intl: 'es-CO', og: 'es_ES' },
+  es: { label: 'Español', short: 'ES', html: 'es-CO', intl: 'es-CO', og: 'es_CO' },
   en: { label: 'English', short: 'EN', html: 'en', intl: 'en-US', og: 'en_US' },
   fr: { label: 'Français', short: 'FR', html: 'fr', intl: 'fr-FR', og: 'fr_FR' },
   de: { label: 'Deutsch', short: 'DE', html: 'de', intl: 'de-DE', og: 'de_DE' },

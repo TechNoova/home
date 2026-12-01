@@ -13,6 +13,7 @@ const year = new Date().getFullYear()
     <div>
       <Logo />
       <p class="t-small muted slogan">{t.footer.slogan}</p>
+      <p class="t-small muted location">{t.footer.location}</p>
     </div>
     <nav aria-label={t.ui.footerNav}>
       <ul>
@@ -46,6 +47,9 @@ const year = new Date().getFullYear()
   }
   .slogan {
     margin-top: var(--s-2);
+  }
+  .location {
+    margin-top: var(--s-1);
   }
   ul {
     list-style: none;

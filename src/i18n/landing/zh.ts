@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const zh: LandingText = {
   meta: {
-    title: 'TechNoova — 以科技，走得更远。',
+    title: '为卡利和考卡山谷省（Valle del Cauca）企业打造网站与软件 | TechNoova',
     description:
-      '为希望持续成长的企业提供企业软件开发、网站建设、流程自动化、人工智能以及 ERP、CRM 和 POS 系统。',
+      '我们在卡利、云博（Yumbo）及整个考卡山谷省，为您的企业制作网站、网店和软件。欢迎申请免费样品，无需任何承诺。',
   },
   ui: {
     skip: '跳到主要内容',
@@ -22,8 +22,8 @@ export const zh: LandingText = {
   },
   nav: { services: '服务', demos: '演示', process: '流程', contact: '联系我们' },
   hero: {
-    eyebrow: '软件 · 网站 · 自动化 · 人工智能',
-    title: '以科技，走得更远。',
+    eyebrow: '以科技，走得更远。',
+    title: '为考卡山谷省企业打造网站与软件。',
     lead: '我们为您设计并打造帮助企业销售、管理和成长的软件。省心省力：您专注业务，技术稳定运行交给我们。',
     primary: '体验演示',
     secondary: '与我们沟通',
@@ -119,6 +119,32 @@ export const zh: LandingText = {
     { title: '数据归您所有', text: '随时可导出，没有任何绑定。' },
     { title: '全设备可用', text: '电脑、平板或手机，无需安装任何软件。' },
   ],
+  faq: {
+    eyebrow: '常见问题',
+    title: '大家问得最多的问题。',
+    items: [
+      {
+        q: '做一个网站要多少钱？',
+        a: '每月 59,900 哥伦比亚比索起。包含网站、您的 WhatsApp Business 和 Google 商家资料。首月费用在开始时支付。',
+      },
+      {
+        q: '付款之前能先看到效果吗？',
+        a: '可以。我们会免费为您准备一份网站样品，无需任何承诺。请通过联系表单申请。',
+      },
+      {
+        q: '你们在哪些城市提供服务？',
+        a: '我们位于云博（Yumbo），服务卡利、云博、帕尔米拉、哈蒙迪（Jamundí）及整个考卡山谷省的企业。一切都在线上完成。',
+      },
+      {
+        q: '你们服务哪些类型的企业？',
+        a: '餐厅、眼镜店、维修店、诊所、商店，以及任何希望通过网络提升销量的企业。',
+      },
+      {
+        q: '你们也做定制软件吗？',
+        a: '做：为您的企业提供销售系统（POS）、库存、CRM、自动化和人工智能。',
+      },
+    ],
+  },
   contact: {
     eyebrow: '04 — 联系我们',
     title: '免费领取您的样品。',
@@ -147,6 +173,7 @@ export const zh: LandingText = {
   footer: {
     slogan: '把业务转化为机遇。',
     rights: '版权所有。',
+    location: 'TechNoova · 哥伦比亚考卡山谷省云博（Yumbo）',
   },
   notFound: {
     title: '页面未找到',
