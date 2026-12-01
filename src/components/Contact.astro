@@ -1,11 +1,12 @@
 ---
 import Eyebrow from './Eyebrow.astro'
 import Field from './Field.astro'
-import { ANCHOR, SERVICES, whatsappUrl } from '@/data/site'
+import { ANCHOR, whatsappUrl } from '@/data/site'
+import { SAMPLE_FORM } from '@/constants'
 import { toLang } from '@/i18n/locales'
 import { landingText } from '@/i18n/landing'
-const t = landingText(toLang(Astro.currentLocale))
-const CONTACT = t.contact
+const lang = toLang(Astro.currentLocale)
+const CONTACT = landingText(lang).contact
 const { form } = CONTACT
 ---
 
@@ -22,57 +23,103 @@ const { form } = CONTACT
       </p>
     </div>
 
-    <form
-      class="form"
-      data-contact-form
-      data-reveal
-      data-greeting={CONTACT.greeting}
-      data-greeting-company={CONTACT.greetingCompany}
-      data-interest={CONTACT.interest}
-    >
-      <label>
-        <span class="t-label">{form.name}</span>
-        <input name="name" required autocomplete="name" maxlength="80" />
-      </label>
-      <label>
-        <span class="t-label">{form.company}</span>
-        <input name="company" autocomplete="organization" maxlength="80" />
-      </label>
-      <label class="full">
-        <span class="t-label">{form.service}</span>
-        <select name="service">
-          <option value="">{form.anyService}</option>
-          {SERVICES.map((service) => <option value={t.services[service.id].title}>{t.services[service.id].title}</option>)}
-        </select>
-      </label>
-      <label class="full">
-        <span class="t-label">{form.message}</span>
-        <textarea name="message" rows="4" maxlength="800" placeholder={form.messagePlaceholder}></textarea>
-      </label>
-      <button type="submit" class="btn submit full" data-magnet>
-        {form.submit} <span class="arrow" aria-hidden="true">→</span>
-      </button>
-    </form>
+    <div class="side">
+      <form
+        class="form"
+        method="post"
+        action={SAMPLE_FORM.endpoint}
+        data-contact-form
+        data-reveal
+        data-submit={form.submit}
+        data-sending={form.sending}
+      >
+        <label>
+          <span class="t-label">{form.name}</span>
+          <input name="nombre" required autocomplete="name" maxlength={SAMPLE_FORM.nameMax} />
+        </label>
+        <label>
+          <span class="t-label">{form.business}</span>
+          <input name="negocio" required autocomplete="organization" maxlength={SAMPLE_FORM.businessMax} />
+        </label>
+        <label>
+          <span class="t-label">{form.phone}</span>
+          <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required />
+        </label>
+        <label>
+          <span class="t-label">{form.email}</span>
+          <input name="correo" type="email" autocomplete="email" maxlength={SAMPLE_FORM.emailMax} />
+        </label>
+        <label>
+          <span class="t-label">{form.city}</span>
+          <input name="ciudad" autocomplete="address-level2" maxlength={SAMPLE_FORM.cityMax} />
+        </label>
+        <label>
+          <span class="t-label">{form.sector}</span>
+          <input name="sector" maxlength={SAMPLE_FORM.sectorMax} />
+        </label>
+        <label class="full">
+          <span class="t-label">{form.message}</span>
+          <textarea name="mensaje" rows="4" maxlength={SAMPLE_FORM.messageMax} placeholder={form.messagePlaceholder}></textarea>
+        </label>
+        <label class="full consent">
+          <input type="checkbox" name="acepto" value="si" required />
+          <span>{form.accept} <a href={SAMPLE_FORM.privacyPath}>{form.privacy}</a>.</span>
+        </label>
+        <div class="trap" aria-hidden="true">
+          <input name="sitio_web" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="idioma" value={lang} />
+        <button type="submit" class="btn submit full" data-magnet>
+          <span data-submit-label>{form.submit}</span> <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p class="sent" data-contact-thanks role="status" hidden>{form.thanks}</p>
+      <p class="sent" data-contact-error role="alert" hidden>
+        {form.error}
+        <a href={whatsappUrl(CONTACT.whatsappDefault)} target="_blank" rel="noopener">{form.whatsappLink}</a>
+      </p>
+    </div>
   </div>
 </section>
 
 <script>
-  import { whatsappUrl } from '@/data/site'
-  import { fill } from '@/i18n/locales'
-
   const formEl = document.querySelector<HTMLFormElement>('[data-contact-form]')
-  formEl?.addEventListener('submit', (event) => {
+  const thanksEl = document.querySelector<HTMLElement>('[data-contact-thanks]')
+  const errorEl = document.querySelector<HTMLElement>('[data-contact-error]')
+  const submitEl = formEl?.querySelector<HTMLButtonElement>('button[type="submit"]')
+  const labelEl = formEl?.querySelector<HTMLElement>('[data-submit-label]')
+
+  function setSending(sending: boolean) {
+    if (!formEl || !submitEl || !labelEl) return
+    submitEl.disabled = sending
+    labelEl.textContent = sending ? (formEl.dataset.sending ?? '') : (formEl.dataset.submit ?? '')
+  }
+
+  async function sendSample(form: HTMLFormElement) {
+    const body = new URLSearchParams()
+    new FormData(form).forEach((value, key) => body.append(key, String(value)))
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body,
+    })
+    if (!response.ok) throw new Error(`muestra: HTTP ${response.status}`)
+  }
+
+  formEl?.addEventListener('submit', async (event) => {
     event.preventDefault()
-    const data = new FormData(formEl)
-    const read = (key: string) => String(data.get(key) ?? '').trim()
-    const { greeting = '', greetingCompany = '', interest = '' } = formEl.dataset
-    const values = { name: read('name'), company: read('company'), service: read('service') }
-    const lines = [
-      fill(values.company ? greetingCompany : greeting, values),
-      values.service ? fill(interest, values) : '',
-      read('message'),
-    ].filter(Boolean)
-    window.open(whatsappUrl(lines.join('\n')), '_blank', 'noopener')
+    if (!formEl || submitEl?.disabled) return
+    setSending(true)
+    if (errorEl) errorEl.hidden = true
+    try {
+      await sendSample(formEl)
+      formEl.hidden = true
+      if (thanksEl) thanksEl.hidden = false
+    } catch (error) {
+      console.error('Muestra gratis no enviada:', error)
+      if (errorEl) errorEl.hidden = false
+      setSending(false)
+    }
   })
 </script>
 
@@ -81,6 +128,9 @@ const { form } = CONTACT
     background: var(--navy);
     color: var(--on-navy);
     padding-block: var(--section-y);
+  }
+  .contact [hidden] {
+    display: none;
   }
   .grid {
     display: grid;
@@ -119,7 +169,6 @@ const { form } = CONTACT
     color: var(--on-navy-muted);
   }
   input,
-  select,
   textarea {
     width: 100%;
     min-height: 3rem;
@@ -132,17 +181,37 @@ const { form } = CONTACT
     transition: border-color var(--t);
     resize: vertical;
   }
-  select option {
-    color: var(--ink);
-  }
   textarea::placeholder {
     color: rgb(169 184 214 / 0.6);
   }
   input:focus,
-  select:focus,
   textarea:focus {
     outline: none;
     border-bottom-color: var(--on-navy);
+  }
+  .consent {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--s-2);
+  }
+  .consent input {
+    width: 1rem;
+    min-height: 1rem;
+    margin-top: 0.2rem;
+    padding: 0;
+    border: 0;
+    accent-color: #fff;
+  }
+  .consent a {
+    color: var(--on-navy);
+    text-decoration: underline;
+  }
+  .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
   .submit {
     margin-top: var(--s-2);
@@ -151,6 +220,18 @@ const { form } = CONTACT
   }
   .submit:hover {
     background: var(--accent-soft);
+  }
+  .submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .sent {
+    margin-top: var(--s-3);
+    color: var(--on-navy);
+  }
+  .sent a {
+    color: var(--on-navy);
+    margin-left: 0.25rem;
   }
   .contact :focus-visible {
     outline-color: #fff;

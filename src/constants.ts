@@ -7,6 +7,18 @@ export const CONTACT_CONFIG = Object.freeze({
   whatsappNumber: '573137022646',
 })
 
+/** Free-sample form: where it posts (the service in sitios/formulario) and the lengths that service accepts. */
+export const SAMPLE_FORM = Object.freeze({
+  endpoint: 'https://pop.technoova.es/api/muestra',
+  privacyPath: '/privacidad',
+  nameMax: 80,
+  businessMax: 80,
+  emailMax: 254,
+  cityMax: 60,
+  sectorMax: 80,
+  messageMax: 800,
+})
+
 /** Living dot background (src/scripts/field.ts). Distances in CSS px, times in seconds. */
 export const FIELD = Object.freeze({
   spacing: 28,

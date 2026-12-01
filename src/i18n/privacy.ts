@@ -18,6 +18,7 @@ export const privacyText = {
         'Datos públicos de negocios tomados de su ficha de Google Maps: nombre, dirección, teléfono, horario, calificación y sitio web.',
         'Los mensajes que usted nos envía por WhatsApp, Facebook Messenger, Instagram o correo electrónico, junto con su nombre de perfil y número o usuario.',
         'Si visita una página de muestra (demo) que le enviamos, registramos que se abrió, cuánto tiempo y desde qué tipo de dispositivo. No guardamos su dirección IP: la convertimos en un código que no permite identificarla.',
+        'El formulario de muestra gratis de la web guarda su nombre, el de su negocio, su WhatsApp, correo, ciudad, sector y mensaje para responder su solicitud, en nuestro propio servidor.',
       ],
     },
     {
