@@ -1,9 +1,9 @@
 /** Spanish copy of the landing. Source language: the other dictionaries follow this shape. */
 export const es = {
   meta: {
-    title: 'TechNoova | Páginas web y software para negocios en Cali y el Valle del Cauca',
+    title: 'TechNoova | Software a la medida para empresas en Cali y el Valle del Cauca',
     description:
-      'Hacemos la página web, la tienda online y el software de tu negocio en Cali, Yumbo y todo el Valle del Cauca. Pide una muestra gratis, sin compromiso.',
+      'Construimos el software con el que tu empresa controla producción, inventario, ventas y clientes, en Cali, Yumbo y todo el Valle del Cauca. Diagnóstico gratis y una demo funcionando, sin compromiso.',
   },
   ui: {
     skip: 'Saltar al contenido',
@@ -21,11 +21,11 @@ export const es = {
   nav: { services: 'Servicios', demos: 'Demos', process: 'Proceso', contact: 'Contacto' },
   hero: {
     eyebrow: 'Tecnología para llegar más lejos.',
-    title: 'Páginas web y software para negocios del Valle del Cauca.',
-    titleBefore: 'Páginas web y software para ',
-    titleWord: 'negocios',
+    title: 'Software a la medida para empresas del Valle del Cauca.',
+    titleBefore: 'Software a la medida para ',
+    titleWord: 'empresas',
     titleAfter: ' del Valle del Cauca.',
-    titleWords: ['restaurantes', 'ópticas', 'talleres', 'consultorios', 'tiendas'],
+    titleWords: ['talleres', 'plantas', 'transportadoras', 'ferreterías', 'clínicas'],
     lead: 'Diseñamos y construimos el software con el que tu empresa vende, organiza y crece. Sin complicaciones: tú te ocupas del negocio y nosotros de que la tecnología funcione.',
     primary: 'Probar las demos',
     secondary: 'Hablemos',

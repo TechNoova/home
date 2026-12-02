@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const zh: LandingText = {
   meta: {
-    title: 'TechNoova | 为卡利和考卡山谷省（Valle del Cauca）企业打造网站与软件',
+    title: 'TechNoova | 为卡利和考卡山谷省（Valle del Cauca）企业定制软件',
     description:
-      '我们在卡利、云博（Yumbo）及整个考卡山谷省，为您的企业制作网站、网店和软件。欢迎申请免费样品，无需任何承诺。',
+      '我们在卡利、云博（Yumbo）及整个考卡山谷省，为您的企业打造管理生产、库存、销售和客户的定制软件。免费诊断并提供可运行的演示，无需任何承诺。',
   },
   ui: {
     skip: '跳到主要内容',
@@ -23,11 +23,11 @@ export const zh: LandingText = {
   nav: { services: '服务', demos: '演示', process: '流程', contact: '联系我们' },
   hero: {
     eyebrow: '以科技，走得更远。',
-    title: '为考卡山谷省企业打造网站与软件。',
+    title: '为考卡山谷省企业定制软件。',
     titleBefore: '为考卡山谷省',
     titleWord: '企业',
-    titleAfter: '打造网站与软件。',
-    titleWords: ['餐厅', '眼镜店', '修理厂', '诊所', '商店'],
+    titleAfter: '定制软件。',
+    titleWords: ['修理厂', '工厂', '运输公司', '五金店', '诊所'],
     lead: '我们为您设计并打造帮助企业销售、管理和成长的软件。省心省力：您专注业务，技术稳定运行交给我们。',
     primary: '体验演示',
     secondary: '与我们沟通',

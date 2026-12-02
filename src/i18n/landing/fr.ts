@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const fr: LandingText = {
   meta: {
-    title: 'TechNoova | Sites web et logiciels pour les entreprises de Cali et du Valle del Cauca',
+    title: 'TechNoova | Logiciels sur mesure pour les entreprises de Cali et du Valle del Cauca',
     description:
-      'Nous créons le site web, la boutique en ligne et le logiciel de votre entreprise à Cali, Yumbo et dans tout le Valle del Cauca. Demandez un échantillon gratuit, sans engagement.',
+      'Nous construisons le logiciel avec lequel votre entreprise pilote production, stock, ventes et clients, à Cali, Yumbo et dans tout le Valle del Cauca. Diagnostic gratuit et démo fonctionnelle, sans engagement.',
   },
   ui: {
     skip: 'Aller au contenu',
@@ -23,11 +23,11 @@ export const fr: LandingText = {
   nav: { services: 'Services', demos: 'Démos', process: 'Méthode', contact: 'Contact' },
   hero: {
     eyebrow: 'La technologie pour aller plus loin.',
-    title: 'Sites web et logiciels pour les entreprises du Valle del Cauca.',
-    titleBefore: 'Sites web et logiciels pour les ',
+    title: 'Logiciels sur mesure pour les entreprises du Valle del Cauca.',
+    titleBefore: 'Logiciels sur mesure pour les ',
     titleWord: 'entreprises',
     titleAfter: ' du Valle del Cauca.',
-    titleWords: ['restaurants', 'opticiens', 'garages', 'cliniques', 'boutiques'],
+    titleWords: ['garages', 'usines', 'transporteurs', 'quincailleries', 'cliniques'],
     lead: 'Nous concevons et développons le logiciel avec lequel votre entreprise vend, s’organise et grandit. Sans complications : vous vous occupez de votre activité, nous veillons à ce que la technologie fonctionne.',
     primary: 'Essayer les démos',
     secondary: 'Parlons-en',

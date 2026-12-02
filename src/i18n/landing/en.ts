@@ -3,9 +3,9 @@ import type { LandingText } from './es'
 
 export const en: LandingText = {
   meta: {
-    title: 'TechNoova | Websites and software for businesses in Cali and Valle del Cauca',
+    title: 'TechNoova | Custom software for companies in Cali and Valle del Cauca',
     description:
-      'We build the website, online store and software for your business in Cali, Yumbo and all of Valle del Cauca. Ask for a free sample, no strings attached.',
+      'We build the software your company uses to run production, inventory, sales and customers, in Cali, Yumbo and all of Valle del Cauca. Free assessment and a working demo, no strings attached.',
   },
   ui: {
     skip: 'Skip to content',
@@ -23,11 +23,11 @@ export const en: LandingText = {
   nav: { services: 'Services', demos: 'Demos', process: 'Process', contact: 'Contact' },
   hero: {
     eyebrow: 'Technology to take you further.',
-    title: 'Websites and software for businesses in Valle del Cauca.',
-    titleBefore: 'Websites and software for ',
-    titleWord: 'businesses',
+    title: 'Custom software for companies in Valle del Cauca.',
+    titleBefore: 'Custom software for ',
+    titleWord: 'companies',
     titleAfter: ' in Valle del Cauca.',
-    titleWords: ['restaurants', 'opticians', 'workshops', 'clinics', 'shops'],
+    titleWords: ['workshops', 'factories', 'carriers', 'hardware stores', 'clinics'],
     lead: 'We design and build the software your business uses to sell, stay organized and grow. No hassle: you run the business, and we make sure the technology just works.',
     primary: 'Try the demos',
     secondary: 'Let’s talk',
